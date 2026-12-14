@@ -2,13 +2,11 @@ import json
 from datetime import datetime, timezone, timedelta
 import yfinance as yf
 
-# المؤشرات الرئيسية
 indices = {
     "^TASI.SR": "المؤشر العام (تاسي)",
     "^GSPC": "مؤشر S&P 500"
 }
 
-# الأسهم والصناديق
 symbols = {
     "2222.SR": {"name": "أرامكو السعودية", "market": "saudi"},
     "1120.SR": {"name": "مصرف الراجحي", "market": "saudi"},
@@ -23,7 +21,7 @@ symbols = {
 
 def fetch_ticker_stats(symbol):
     ticker = yf.Ticker(symbol)
-    hist = ticker.history(period="5d")
+    hist = ticker.history(period="1mo")
     if hist.empty:
         return None
     
@@ -36,6 +34,9 @@ def fetch_ticker_stats(symbol):
     change = round(current - prev, 2)
     change_pct = round((change / prev) * 100, 2) if prev != 0 else 0.0
     
+    dates = [d.strftime("%m-%d") for d in hist.index]
+    closes = [round(float(c), 2) for c in hist['Close']]
+    
     return {
         "price": current,
         "prev_price": prev,
@@ -43,7 +44,9 @@ def fetch_ticker_stats(symbol):
         "low": low,
         "volume": volume,
         "change": change,
-        "change_percent": change_pct
+        "change_percent": change_pct,
+        "dates": dates,
+        "closes": closes
     }
 
 def get_all_data():
@@ -62,11 +65,8 @@ def get_all_data():
             stats = fetch_ticker_stats(sym)
             if stats:
                 currency = "SAR" if sym.endswith(".SR") else "USD"
-                # تجهيز الرمز المتوافق مع شارت TradingView
-                tv_symbol = f"TADAWUL:{sym.replace('.SR', '')}" if sym.endswith(".SR") else sym
                 stocks_data.append({
                     "symbol": sym,
-                    "tv_symbol": tv_symbol,
                     "name": info["name"],
                     "market": info["market"],
                     "currency": currency,
