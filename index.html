@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متتبع أسعار الأسهم</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #334155;
+        }
+        h1 { margin: 0 0 10px 0; color: #38bdf8; }
+        .update-time { color: #94a3b8; font-size: 0.9rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+        .symbol { font-size: 0.85rem; color: #94a3b8; font-weight: bold; }
+        .name { font-size: 1.2rem; margin: 8px 0; font-weight: 600; }
+        .price { font-size: 1.6rem; font-weight: bold; color: #4ade80; direction: ltr; }
+        .status-msg { text-align: center; color: #fbbf24; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 متتبع أسعار الأسهم</h1>
+            <div class="update-time" id="last-updated">جاري تحميل البيانات...</div>
+        </header>
+        <div class="grid" id="stocks-grid"></div>
+        <div class="status-msg" id="status"></div>
+    </div>
+
+    <script>
+        async function loadPrices() {
+            const grid = document.getElementById('stocks-grid');
+            const status = document.getElementById('status');
+            const updatedEl = document.getElementById('last-updated');
+
+            try {
+                // قراءة ملف البيانات الذي ينتجه كود البايثون
+                const response = await fetch('prices.json?t=' + new Date().getTime());
+                if (!response.ok) throw new Error('لم يتم العثور على ملف الأسعار بعد');
+                
+                const data = await response.json();
+                const stocks = Array.isArray(data) ? data : (data.stocks || []);
+
+                if (data.updated_at) {
+                    updatedEl.textContent = 'آخر تحديث: ' + data.updated_at;
+                } else {
+                    updatedEl.textContent = 'تم التحديث بنجاح';
+                }
+
+                grid.innerHTML = '';
+                stocks.forEach(stock => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="symbol">${stock.symbol || ''}</div>
+                        <div class="name">${stock.name || 'سهم'}</div>
+                        <div class="price">${stock.price ?? '--'}</div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                updatedEl.textContent = 'في انتظار أول تحديث للبيانات';
+                status.textContent = 'ملاحظة: يجب تشغيل ملف البايثون تلقائياً عبر GitHub Actions لإنتاج ملف prices.json.';
+                
+                // بيانات تجريبية تظهر مؤقتاً حتى يتم ربط ملف JSON
+                const demoStocks = [
+                    { symbol: '2222.SR', name: 'أرامكو السعودية', price: 'بانتظار البيانات' },
+                    { symbol: '1120.SR', name: 'مصرف الراجحي', price: 'بانتظار البيانات' },
+                    { symbol: '2010.SR', name: 'سابك', price: 'بانتظار البيانات' },
+                    { symbol: 'AAPL', name: 'آبل (Apple)', price: 'بانتظار البيانات' },
+                    { symbol: 'TSLA', name: 'تسلا (Tesla)', price: 'بانتظار البيانات' }
+                ];
+                demoStocks.forEach(stock => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="symbol">${stock.symbol}</div>
+                        <div class="name">${stock.name}</div>
+                        <div class="price" style="font-size: 1.1rem; color: #94a3b8;">${stock.price}</div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+        loadPrices();
+    </script>
+</body>
+</html>
