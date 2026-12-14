@@ -3,110 +3,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متتبع أسعار الأسهم</title>
+    <title>منصتي لتداول ومتابعة الأسهم</title>
     <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #131a2a;
+            --border: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #10b981;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; }
         body {
             font-family: system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            background-color: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 20px;
+            padding: 0;
+        }
+        /* شريط المؤشرات العلوي */
+        .indices-bar {
+            background-color: #070a11;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
         }
-        .container { width: 100%; max-width: 800px; }
+        .index-item { display: flex; align-items: center; gap: 8px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        
+        /* الترويسة والبحث */
         header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
         }
-        h1 { margin: 0 0 10px 0; color: #38bdf8; }
-        .update-time { color: #94a3b8; font-size: 0.9rem; }
+        h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+        .update-time { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent);
+            color: #0b0f19;
+            border-color: var(--accent);
+        }
+        .search-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px 14px;
+            border-radius: 8px;
+            width: 240px;
+            outline: none;
+        }
+        .search-box:focus { border-color: var(--accent); }
+
+        /* شبكة البطاقات */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
         }
         .card {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            transition: transform 0.2s;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
         }
-        .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
-        .symbol { font-size: 0.85rem; color: #94a3b8; font-weight: bold; }
-        .name { font-size: 1.2rem; margin: 8px 0; font-weight: 600; }
-        .price { font-size: 1.6rem; font-weight: bold; color: #4ade80; direction: ltr; }
+        .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .stock-name { font-size: 1.15rem; font-weight: 700; }
+        .stock-symbol { font-size: 0.8rem; color: var(--muted); font-weight: bold; }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            direction: ltr;
+        }
+        .up { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+        .down { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+        .neutral { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+
+        .price-row {
+            margin: 14px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+        .main-price { font-size: 1.8rem; font-weight: 800; }
+        .currency { font-size: 0.9rem; color: var(--muted); }
+
+        /* شريط نطاق السعر اليومي */
+        .range-box { margin: 12px 0; font-size: 0.8rem; color: var(--muted); }
+        .range-labels { display: flex; justify-content: space-between; margin-bottom: 4px; direction: ltr; }
+        .range-bar { height: 5px; background: #1e293b; border-radius: 4px; position: relative; overflow: hidden; }
+        .range-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+        .chart-hint { color: var(--accent); font-weight: 600; }
+
+        /* نافذة الشارت التفاعلي */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 950px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .modal-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .close-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #tv-chart-container { flex: 1; width: 100%; }
     </style>
 </head>
 <body>
+
+    <div class="indices-bar" id="indices-bar">جاري تحميل المؤشرات الرئيسية...</div>
+
     <div class="container">
         <header>
-            <h1>📈 متتبع أسعار الأسهم</h1>
-            <div class="update-time" id="last-updated">جاري تحميل البيانات...</div>
+            <div>
+                <h1>📊 منصة متابعة وتداول الأسهم</h1>
+                <div class="update-time" id="last-updated">جاري التحديث...</div>
+            </div>
         </header>
+
+        <div class="controls">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterMarket('all', this)">الكل</button>
+                <button class="tab-btn" onclick="filterMarket('saudi', this)">🇸🇦 السوق السعودي</button>
+                <button class="tab-btn" onclick="filterMarket('us', this)">🇺🇸 السوق الأمريكي</button>
+                <button class="tab-btn" onclick="filterMarket('etf', this)">📦 الصناديق</button>
+            </div>
+            <input type="text" class="search-box" id="search-input" placeholder="ابحث باسم الشركة أو الرمز..." oninput="renderStocks()">
+        </div>
+
         <div class="grid" id="stocks-grid"></div>
     </div>
 
+    <!-- نافذة الرسم البياني التفاعلي -->
+    <div class="modal" id="chart-modal" onclick="if(event.target===this) closeChart()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <strong id="modal-title">الرسم البياني</strong>
+                <button class="close-btn" onclick="closeChart()">إغلاق ✕</button>
+            </div>
+            <div id="tv-chart-container"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://tradingview.com"></script>
     <script>
-        async function loadPrices() {
-            const grid = document.getElementById('stocks-grid');
-            const updatedEl = document.getElementById('last-updated');
+        let allStocks = [];
+        let currentMarket = 'all';
 
+        function formatVolume(vol) {
+            if (!vol) return '--';
+            if (vol >= 1e6) return (vol / 1e6).toFixed(2) + 'M';
+            if (vol >= 1e3) return (vol / 1e3).toFixed(1) + 'K';
+            return vol;
+        }
+
+        async function loadData() {
             try {
-                const response = await fetch('prices.json?t=' + new Date().getTime());
-                const data = await response.json();
+                const res = await fetch('prices.json?t=' + new Date().getTime());
+                const data = await res.json();
 
-                if (data.updated_at || data.last_updated || data.timestamp) {
-                    updatedEl.textContent = 'آخر تحديث: ' + (data.updated_at || data.last_updated || data.timestamp);
+                if (data.updated_at) {
+                    document.getElementById('last-updated').textContent = 'آخر تحديث: ' + data.updated_at;
                 }
 
-                // استخراج الأسهم من داخل data.stocks سواء كانت قائمة أو قاموس
-                const rawStocks = data.stocks || data;
-                let stocksList = [];
-
-                if (Array.isArray(rawStocks)) {
-                    stocksList = rawStocks;
-                } else if (typeof rawStocks === 'object' && rawStocks !== null) {
-                    for (const [key, val] of Object.entries(rawStocks)) {
-                        if (typeof val === 'object' && val !== null) {
-                            stocksList.push({ symbol: key, ...val });
-                        } else {
-                            stocksList.push({ symbol: key, price: val });
-                        }
-                    }
+                // عرض المؤشرات الرئيسية
+                const idxBar = document.getElementById('indices-bar');
+                if (data.indices && data.indices.length > 0) {
+                    idxBar.innerHTML = data.indices.map(idx => {
+                        const isUp = idx.change > 0;
+                        const color = isUp ? '#10b981' : (idx.change < 0 ? '#ef4444' : '#94a3b8');
+                        const sign = isUp ? '+' : '';
+                        return `
+                            <div class="index-item">
+                                <strong>${idx.name}:</strong>
+                                <span style="direction:ltr; font-weight:bold;">${idx.price.toLocaleString()}</span>
+                                <span style="color:${color}; direction:ltr; font-size:0.85rem;">(${sign}${idx.change_percent}%)</span>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    idxBar.style.display = 'none';
                 }
 
-                grid.innerHTML = '';
-                stocksList.forEach(stock => {
-                    const symbol = stock.symbol || stock.ticker || '';
-                    const name = stock.name || stock.title || symbol;
-                    // البحث عن أي رقم يمثل السعر داخل بيانات السهم
-                    let price = stock.price ?? stock.regularMarketPrice ?? stock.current_price ?? stock.close;
-                    if (price === undefined) {
-                        const firstNum = Object.values(stock).find(v => typeof v === 'number');
-                        price = firstNum !== undefined ? firstNum : '--';
-                    }
-                    const currency = stock.currency || (symbol.endsWith('.SR') ? 'SAR' : 'USD');
-
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <div class="symbol">${symbol}</div>
-                        <div class="name">${name}</div>
-                        <div class="price">${price} <span style="font-size:0.9rem;color:#94a3b8">${price !== '--' ? currency : ''}</span></div>
-                    `;
-                    grid.appendChild(card);
-                });
-            } catch (error) {
-                updatedEl.textContent = 'حدث خطأ أثناء قراءة البيانات';
+                allStocks = data.stocks || [];
+                renderStocks();
+            } catch (e) {
+                document.getElementById('last-updated').textContent = 'في انتظار تشغيل التحديث...';
             }
         }
-        loadPrices();
-    </script>
-</body>
-</html>
+
+        function filterMarket(market, btn) {
+            currentMarket = market;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderStocks();
+        }
+
+        function renderStocks() {
