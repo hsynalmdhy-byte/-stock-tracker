@@ -41,7 +41,6 @@
         .symbol { font-size: 0.85rem; color: #94a3b8; font-weight: bold; }
         .name { font-size: 1.2rem; margin: 8px 0; font-weight: 600; }
         .price { font-size: 1.6rem; font-weight: bold; color: #4ade80; direction: ltr; }
-        .change { font-size: 0.9rem; margin-top: 6px; direction: ltr; }
     </style>
 </head>
 <body>
@@ -66,32 +65,32 @@
                     updatedEl.textContent = 'آخر تحديث: ' + (data.updated_at || data.last_updated || data.timestamp);
                 }
 
-                // البحث التلقائي عن مصفوفة الأسهم داخل ملف JSON مهما كان اسم المفتاح
-                let stocks = [];
-                if (Array.isArray(data)) {
-                    stocks = data;
-                } else {
-                    for (const key in data) {
-                        if (Array.isArray(data[key])) {
-                            stocks = data[key];
-                            break;
-                        }
-                    }
-                    // في حال كانت الأسهم مخزنة ككائنات مباشرة وليست داخل قائمة
-                    if (stocks.length === 0) {
-                        for (const key in data) {
-                            if (typeof data[key] === 'object' && data[key] !== null) {
-                                stocks.push({ symbol: key, ...data[key] });
-                            }
+                // استخراج الأسهم من داخل data.stocks سواء كانت قائمة أو قاموس
+                const rawStocks = data.stocks || data;
+                let stocksList = [];
+
+                if (Array.isArray(rawStocks)) {
+                    stocksList = rawStocks;
+                } else if (typeof rawStocks === 'object' && rawStocks !== null) {
+                    for (const [key, val] of Object.entries(rawStocks)) {
+                        if (typeof val === 'object' && val !== null) {
+                            stocksList.push({ symbol: key, ...val });
+                        } else {
+                            stocksList.push({ symbol: key, price: val });
                         }
                     }
                 }
 
                 grid.innerHTML = '';
-                stocks.forEach(stock => {
-                    const symbol = stock.symbol || stock.ticker || stock.code || '';
-                    const name = stock.name || stock.title || stock.company || symbol;
-                    const price = stock.price ?? stock.regularMarketPrice ?? stock.current_price ?? stock.close ?? '--';
+                stocksList.forEach(stock => {
+                    const symbol = stock.symbol || stock.ticker || '';
+                    const name = stock.name || stock.title || symbol;
+                    // البحث عن أي رقم يمثل السعر داخل بيانات السهم
+                    let price = stock.price ?? stock.regularMarketPrice ?? stock.current_price ?? stock.close;
+                    if (price === undefined) {
+                        const firstNum = Object.values(stock).find(v => typeof v === 'number');
+                        price = firstNum !== undefined ? firstNum : '--';
+                    }
                     const currency = stock.currency || (symbol.endsWith('.SR') ? 'SAR' : 'USD');
 
                     const card = document.createElement('div');
