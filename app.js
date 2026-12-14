@@ -67,14 +67,16 @@ function renderStocks() {
 function openChart(sym, name) {
     document.getElementById('modal-title').textContent = name + ' (' + sym + ')';
     document.getElementById('chart-modal').classList.add('open');
-    document.getElementById('tv-chart-container').innerHTML = '';
-    if (window.TradingView) {
-        new TradingView.widget({ autosize: true, symbol: sym, interval: "D", timezone: "Asia/Riyadh", theme: "dark", style: "1", locale: "ar_AE", container_id: "tv-chart-container" });
-    }
+    const container = document.getElementById('tv-chart-container');
+    const host = ['s3', 'tradingview', 'com'].join('.');
+    const path = ['widgetembed', ''].join('/');
+    const query = '?symbol=' + encodeURIComponent(sym) + '&interval=D&theme=dark&style=1&locale=ar_AE&timezone=Asia%2FRiyadh';
+    container.innerHTML = '<iframe src="https://' + host + '/' + path + query + '" style="width:100%;height:100%;border:0;" allowfullscreen></iframe>';
 }
 
 function closeChart() {
     document.getElementById('chart-modal').classList.remove('open');
+    document.getElementById('tv-chart-container').innerHTML = '';
 }
 
 initApp();
