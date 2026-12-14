@@ -1,4 +1,35 @@
 {
-  "updated_at": "2026-12-14 12:32 UTC",
-  "stocks": []
+  "updated_at": "2026-12-14 12:46 UTC",
+  "stocks": [
+    {
+      "symbol": "2222.SR",
+      "name": "أرامكو السعودية",
+      "price": 26.44,
+      "currency": "SAR"
+    },
+    {
+      "symbol": "1120.SR",
+      "name": "مصرف الراجحي",
+      "price": 60.0,
+      "currency": "SAR"
+    },
+    {
+      "symbol": "2010.SR",
+      "name": "سابك",
+      "price": 48.8,
+      "currency": "SAR"
+    },
+    {
+      "symbol": "AAPL",
+      "name": "آبل (Apple)",
+      "price": 338.65,
+      "currency": "USD"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "تسلا (Tesla)",
+      "price": 349.17,
+      "currency": "USD"
+    }
+  ]
 }
