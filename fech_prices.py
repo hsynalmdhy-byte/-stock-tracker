@@ -7,7 +7,11 @@ symbols = {
     "1120.SR": "مصرف الراجحي",
     "2010.SR": "سابك",
     "AAPL": "آبل (Apple)",
-    "TSLA": "تسلا (Tesla)"
+    "TSLA": "تسلا (Tesla)",
+    "AMZN": "أمازون (Amazon)",
+    "HON": "هانيويل (Honeywell)",
+    "AMDY": "صندوق AMDY",
+    "AMDU": "صندوق AMDU"
 }
 
 def get_stock_data():
