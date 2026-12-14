@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 12:46 UTC",
+  "updated_at": "2026-12-14 12:52 UTC",
   "stocks": [
     {
       "symbol": "2222.SR",
@@ -29,6 +29,24 @@
       "symbol": "TSLA",
       "name": "تسلا (Tesla)",
       "price": 349.17,
+      "currency": "USD"
+    },
+    {
+      "symbol": "AMZN",
+      "name": "أمازون (Amazon)",
+      "price": 252.39,
+      "currency": "USD"
+    },
+    {
+      "symbol": "HON",
+      "name": "هانيويل (Honeywell)",
+      "price": 227.76,
+      "currency": "USD"
+    },
+    {
+      "symbol": "AMDY",
+      "name": "صندوق AMDY",
+      "price": 31.65,
       "currency": "USD"
     }
   ]
