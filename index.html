@@ -72,10 +72,14 @@
             <div id="auth-msg" class="login-msg"></div>
         </div>
     </div>
+
     <div id="app-content">
         <div class="indices-bar" id="indices-bar">جاري تحميل المؤشرات...</div>
         <div class="container">
-            <div class="top-header"><h1>📊 منصة الأسهم المتكاملة</h1><div class="user-bar"><span id="welcome-user" style="color:#38bdf8;font-weight:bold;"></span><button type="button" class="logout-btn" onclick="logoutUser()">تسجيل خروج</button></div></div>
+            <div class="top-header">
+                <h1>📊 منصة الأسهم المتكاملة</h1>
+                <div class="user-bar"><span id="welcome-user" style="color:#38bdf8;font-weight:bold;"></span><button type="button" class="logout-btn" onclick="logoutUser()">تسجيل خروج</button></div>
+            </div>
             <div class="update-time" id="last-updated">جاري التحديث...</div>
             <div class="tabs">
                 <button type="button" class="tab-btn active" onclick="filterMarket('all',this)">الكل</button>
@@ -92,4 +96,14 @@
         </div>
     </div>
 
-    
+    <div class="modal" id="chart-modal" onclick="if(event.target===this)closeChart()">
+        <div class="modal-content">
+            <div class="modal-header"><strong id="modal-title">الرسم البياني</strong><button type="button" class="close-btn" onclick="closeChart()">إغلاق ✕</button></div>
+            <div id="tv-chart-container"></div>
+        </div>
+    </div>
+
+    <script src="auth.js?v=4"></script>
+    <script src="app.js?v=8"></script>
+</body>
+</html>
