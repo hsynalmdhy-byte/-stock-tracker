@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 05:45 PM بتوقيت السعودية",
+  "updated_at": "2026-12-14 07:27 PM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -21,13 +21,13 @@
     {
       "symbol": "^GSPC",
       "name": "مؤشر S&P 500",
-      "price": 7119.5,
+      "price": 7090.05,
       "prev_price": 7066.17,
-      "high": 7122.98,
+      "high": 7126.6,
       "low": 7077.31,
-      "volume": 267000226,
-      "change": 53.33,
-      "change_percent": 0.75,
+      "volume": 978386158,
+      "change": 23.88,
+      "change_percent": 0.34,
       "dates": [
         "11-16",
         "11-17",
@@ -70,7 +70,7 @@
         7258.07,
         7046.57,
         7066.17,
-        7119.5
+        7090.05
       ]
     }
   ],
@@ -257,13 +257,13 @@
       "name": "آبل (Apple)",
       "market": "us",
       "currency": "USD",
-      "price": 338.79,
+      "price": 336.57,
       "prev_price": 338.65,
-      "high": 340.18,
-      "low": 337.52,
-      "volume": 3086203,
-      "change": 0.14,
-      "change_percent": 0.04,
+      "high": 340.46,
+      "low": 336.5,
+      "volume": 10883518,
+      "change": -2.08,
+      "change_percent": -0.61,
       "dates": [
         "11-16",
         "11-17",
@@ -306,7 +306,7 @@
         352.27,
         341.43,
         338.65,
-        338.79
+        336.57
       ]
     },
     {
@@ -314,13 +314,13 @@
       "name": "تسلا (Tesla)",
       "market": "us",
       "currency": "USD",
-      "price": 367.82,
+      "price": 364.51,
       "prev_price": 349.17,
       "high": 370.55,
-      "low": 355.51,
-      "volume": 9510884,
-      "change": 18.65,
-      "change_percent": 5.34,
+      "low": 349.03,
+      "volume": 19869234,
+      "change": 15.34,
+      "change_percent": 4.39,
       "dates": [
         "11-16",
         "11-17",
@@ -363,7 +363,7 @@
         349.02,
         347.87,
         349.17,
-        367.82
+        364.51
       ]
     },
     {
@@ -371,13 +371,13 @@
       "name": "أمازون (Amazon)",
       "market": "us",
       "currency": "USD",
-      "price": 254.57,
+      "price": 255.42,
       "prev_price": 252.39,
-      "high": 254.67,
+      "high": 256.49,
       "low": 250.74,
-      "volume": 2861161,
-      "change": 2.18,
-      "change_percent": 0.86,
+      "volume": 11317645,
+      "change": 3.03,
+      "change_percent": 1.2,
       "dates": [
         "11-16",
         "11-17",
@@ -420,7 +420,7 @@
         257.55,
         249.89,
         252.39,
-        254.57
+        255.42
       ]
     },
     {
@@ -428,13 +428,13 @@
       "name": "هانيويل (Honeywell)",
       "market": "us",
       "currency": "USD",
-      "price": 228.68,
+      "price": 226.16,
       "prev_price": 227.76,
       "high": 230.87,
-      "low": 227.12,
-      "volume": 61868,
-      "change": 0.92,
-      "change_percent": 0.4,
+      "low": 225.36,
+      "volume": 371027,
+      "change": -1.6,
+      "change_percent": -0.7,
       "dates": [
         "11-16",
         "11-17",
@@ -477,7 +477,7 @@
         235.83,
         227.16,
         227.76,
-        228.68
+        226.16
       ]
     },
     {
@@ -485,13 +485,13 @@
       "name": "صندوق AMDY",
       "market": "etf",
       "currency": "USD",
-      "price": 32.54,
+      "price": 32.2,
       "prev_price": 31.65,
-      "high": 32.54,
+      "high": 32.92,
       "low": 31.4,
-      "volume": 64449,
-      "change": 0.89,
-      "change_percent": 2.81,
+      "volume": 122446,
+      "change": 0.55,
+      "change_percent": 1.74,
       "dates": [
         "11-16",
         "11-17",
@@ -534,7 +534,7 @@
         32.92,
         30.79,
         31.65,
-        32.54
+        32.2
       ]
     }
   ]
