@@ -15,10 +15,7 @@
             flex-direction: column;
             align-items: center;
         }
-        .container {
-            width: 100%;
-            max-width: 800px;
-        }
+        .container { width: 100%; max-width: 800px; }
         header {
             text-align: center;
             margin-bottom: 30px;
@@ -44,7 +41,7 @@
         .symbol { font-size: 0.85rem; color: #94a3b8; font-weight: bold; }
         .name { font-size: 1.2rem; margin: 8px 0; font-weight: 600; }
         .price { font-size: 1.6rem; font-weight: bold; color: #4ade80; direction: ltr; }
-        .status-msg { text-align: center; color: #fbbf24; margin-top: 20px; }
+        .change { font-size: 0.9rem; margin-top: 6px; direction: ltr; }
     </style>
 </head>
 <body>
@@ -54,62 +51,60 @@
             <div class="update-time" id="last-updated">جاري تحميل البيانات...</div>
         </header>
         <div class="grid" id="stocks-grid"></div>
-        <div class="status-msg" id="status"></div>
     </div>
 
     <script>
         async function loadPrices() {
             const grid = document.getElementById('stocks-grid');
-            const status = document.getElementById('status');
             const updatedEl = document.getElementById('last-updated');
 
             try {
-                // قراءة ملف البيانات الذي ينتجه كود البايثون
                 const response = await fetch('prices.json?t=' + new Date().getTime());
-                if (!response.ok) throw new Error('لم يتم العثور على ملف الأسعار بعد');
-                
                 const data = await response.json();
-                const stocks = Array.isArray(data) ? data : (data.stocks || []);
 
-                if (data.updated_at) {
-                    updatedEl.textContent = 'آخر تحديث: ' + data.updated_at;
+                if (data.updated_at || data.last_updated || data.timestamp) {
+                    updatedEl.textContent = 'آخر تحديث: ' + (data.updated_at || data.last_updated || data.timestamp);
+                }
+
+                // البحث التلقائي عن مصفوفة الأسهم داخل ملف JSON مهما كان اسم المفتاح
+                let stocks = [];
+                if (Array.isArray(data)) {
+                    stocks = data;
                 } else {
-                    updatedEl.textContent = 'تم التحديث بنجاح';
+                    for (const key in data) {
+                        if (Array.isArray(data[key])) {
+                            stocks = data[key];
+                            break;
+                        }
+                    }
+                    // في حال كانت الأسهم مخزنة ككائنات مباشرة وليست داخل قائمة
+                    if (stocks.length === 0) {
+                        for (const key in data) {
+                            if (typeof data[key] === 'object' && data[key] !== null) {
+                                stocks.push({ symbol: key, ...data[key] });
+                            }
+                        }
+                    }
                 }
 
                 grid.innerHTML = '';
                 stocks.forEach(stock => {
+                    const symbol = stock.symbol || stock.ticker || stock.code || '';
+                    const name = stock.name || stock.title || stock.company || symbol;
+                    const price = stock.price ?? stock.regularMarketPrice ?? stock.current_price ?? stock.close ?? '--';
+                    const currency = stock.currency || (symbol.endsWith('.SR') ? 'SAR' : 'USD');
+
                     const card = document.createElement('div');
                     card.className = 'card';
                     card.innerHTML = `
-                        <div class="symbol">${stock.symbol || ''}</div>
-                        <div class="name">${stock.name || 'سهم'}</div>
-                        <div class="price">${stock.price ?? '--'}</div>
+                        <div class="symbol">${symbol}</div>
+                        <div class="name">${name}</div>
+                        <div class="price">${price} <span style="font-size:0.9rem;color:#94a3b8">${price !== '--' ? currency : ''}</span></div>
                     `;
                     grid.appendChild(card);
                 });
             } catch (error) {
-                updatedEl.textContent = 'في انتظار أول تحديث للبيانات';
-                status.textContent = 'ملاحظة: يجب تشغيل ملف البايثون تلقائياً عبر GitHub Actions لإنتاج ملف prices.json.';
-                
-                // بيانات تجريبية تظهر مؤقتاً حتى يتم ربط ملف JSON
-                const demoStocks = [
-                    { symbol: '2222.SR', name: 'أرامكو السعودية', price: 'بانتظار البيانات' },
-                    { symbol: '1120.SR', name: 'مصرف الراجحي', price: 'بانتظار البيانات' },
-                    { symbol: '2010.SR', name: 'سابك', price: 'بانتظار البيانات' },
-                    { symbol: 'AAPL', name: 'آبل (Apple)', price: 'بانتظار البيانات' },
-                    { symbol: 'TSLA', name: 'تسلا (Tesla)', price: 'بانتظار البيانات' }
-                ];
-                demoStocks.forEach(stock => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <div class="symbol">${stock.symbol}</div>
-                        <div class="name">${stock.name}</div>
-                        <div class="price" style="font-size: 1.1rem; color: #94a3b8;">${stock.price}</div>
-                    `;
-                    grid.appendChild(card);
-                });
+                updatedEl.textContent = 'حدث خطأ أثناء قراءة البيانات';
             }
         }
         loadPrices();
