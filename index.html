@@ -23,7 +23,6 @@
             margin: 0;
             padding: 0;
         }
-        /* شريط المؤشرات العلوي */
         .indices-bar {
             background-color: #070a11;
             border-bottom: 1px solid var(--border);
@@ -36,8 +35,6 @@
         }
         .index-item { display: flex; align-items: center; gap: 8px; }
         .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-        
-        /* الترويسة والبحث */
         header {
             display: flex;
             justify-content: space-between;
@@ -48,7 +45,6 @@
         }
         h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
         .update-time { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-        
         .controls {
             display: flex;
             justify-content: space-between;
@@ -83,8 +79,6 @@
             outline: none;
         }
         .search-box:focus { border-color: var(--accent); }
-
-        /* شبكة البطاقات */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -112,7 +106,6 @@
         .up { background: rgba(16, 185, 129, 0.15); color: var(--green); }
         .down { background: rgba(239, 68, 68, 0.15); color: var(--red); }
         .neutral { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
-
         .price-row {
             margin: 14px 0;
             display: flex;
@@ -123,13 +116,10 @@
         }
         .main-price { font-size: 1.8rem; font-weight: 800; }
         .currency { font-size: 0.9rem; color: var(--muted); }
-
-        /* شريط نطاق السعر اليومي */
         .range-box { margin: 12px 0; font-size: 0.8rem; color: var(--muted); }
         .range-labels { display: flex; justify-content: space-between; margin-bottom: 4px; direction: ltr; }
         .range-bar { height: 5px; background: #1e293b; border-radius: 4px; position: relative; overflow: hidden; }
         .range-fill { height: 100%; background: var(--accent); border-radius: 4px; }
-
         .card-footer {
             display: flex;
             justify-content: space-between;
@@ -140,8 +130,6 @@
             color: var(--muted);
         }
         .chart-hint { color: var(--accent); font-weight: 600; }
-
-        /* نافذة الشارت التفاعلي */
         .modal {
             display: none;
             position: fixed;
@@ -198,9 +186,9 @@
         <div class="controls">
             <div class="tabs">
                 <button class="tab-btn active" onclick="filterMarket('all', this)">الكل</button>
-                <button class="tab-btn" onclick="filterMarket('saudi', this)">🇸🇦 السوق السعودي</button>
-                <button class="tab-btn" onclick="filterMarket('us', this)">🇺🇸 السوق الأمريكي</button>
-                <button class="tab-btn" onclick="filterMarket('etf', this)">📦 الصناديق</button>
+                <button class="tab-btn" onclick="filterMarket('saudi', this)">السوق السعودي</button>
+                <button class="tab-btn" onclick="filterMarket('us', this)">السوق الأمريكي</button>
+                <button class="tab-btn" onclick="filterMarket('etf', this)">الصناديق</button>
             </div>
             <input type="text" class="search-box" id="search-input" placeholder="ابحث باسم الشركة أو الرمز..." oninput="renderStocks()">
         </div>
@@ -208,7 +196,6 @@
         <div class="grid" id="stocks-grid"></div>
     </div>
 
-    <!-- نافذة الرسم البياني التفاعلي -->
     <div class="modal" id="chart-modal" onclick="if(event.target===this) closeChart()">
         <div class="modal-content">
             <div class="modal-header">
@@ -240,20 +227,13 @@
                     document.getElementById('last-updated').textContent = 'آخر تحديث: ' + data.updated_at;
                 }
 
-                // عرض المؤشرات الرئيسية
                 const idxBar = document.getElementById('indices-bar');
                 if (data.indices && data.indices.length > 0) {
                     idxBar.innerHTML = data.indices.map(idx => {
                         const isUp = idx.change > 0;
                         const color = isUp ? '#10b981' : (idx.change < 0 ? '#ef4444' : '#94a3b8');
                         const sign = isUp ? '+' : '';
-                        return `
-                            <div class="index-item">
-                                <strong>${idx.name}:</strong>
-                                <span style="direction:ltr; font-weight:bold;">${idx.price.toLocaleString()}</span>
-                                <span style="color:${color}; direction:ltr; font-size:0.85rem;">(${sign}${idx.change_percent}%)</span>
-                            </div>
-                        `;
+                        return `<div class="index-item"><strong>${idx.name}:</strong> <span style="direction:ltr;font-weight:bold;">${idx.price.toLocaleString()}</span> <span style="color:${color};direction:ltr;font-size:0.85rem;">(${sign}${idx.change_percent}%)</span></div>`;
                     }).join('');
                 } else {
                     idxBar.style.display = 'none';
@@ -274,3 +254,12 @@
         }
 
         function renderStocks() {
+            const grid = document.getElementById('stocks-grid');
+            const query = document.getElementById('search-input').value.toLowerCase();
+
+            const filtered = allStocks.filter(s => {
+                const matchMarket = currentMarket === 'all' || s.market === currentMarket;
+                const matchSearch = s.name.toLowerCase().includes(query) || s.symbol.toLowerCase().includes(query);
+                return matchMarket && matchSearch;
+            });
+
