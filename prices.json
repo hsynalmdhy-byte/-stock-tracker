@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 12:50 AM بتوقيت السعودية",
+  "updated_at": "2026-12-15 02:04 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -25,7 +25,7 @@
       "prev_price": 7066.17,
       "high": 7126.6,
       "low": 6983.69,
-      "volume": 3382172000,
+      "volume": 3395065000,
       "change": -81.59,
       "change_percent": -1.15,
       "dates": [
@@ -261,7 +261,7 @@
       "prev_price": 338.65,
       "high": 340.46,
       "low": 331.28,
-      "volume": 46054798,
+      "volume": 46435656,
       "change": -5.98,
       "change_percent": -1.77,
       "dates": [
@@ -318,7 +318,7 @@
       "prev_price": 349.17,
       "high": 370.55,
       "low": 349.03,
-      "volume": 41140340,
+      "volume": 42531914,
       "change": 13.4,
       "change_percent": 3.84,
       "dates": [
@@ -375,7 +375,7 @@
       "prev_price": 252.39,
       "high": 256.49,
       "low": 250.69,
-      "volume": 37683186,
+      "volume": 37732507,
       "change": 0.89,
       "change_percent": 0.35,
       "dates": [
@@ -432,7 +432,7 @@
       "prev_price": 227.76,
       "high": 230.87,
       "low": 224.08,
-      "volume": 2070847,
+      "volume": 2070897,
       "change": -3.59,
       "change_percent": -1.58,
       "dates": [
@@ -489,7 +489,7 @@
       "prev_price": 31.65,
       "high": 32.92,
       "low": 30.87,
-      "volume": 222734,
+      "volume": 223082,
       "change": -0.7,
       "change_percent": -2.21,
       "dates": [
