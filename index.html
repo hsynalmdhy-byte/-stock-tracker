@@ -7,19 +7,7 @@
     <style>
         :root { --card:rgba(19, 26, 42, 0.75); --border:rgba(56, 189, 248, 0.15); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; --red:#ef4444; }
         * { box-sizing:border-box; }
-        body {
-            font-family:system-ui,-apple-system,sans-serif;
-            color:var(--text);
-            margin:0;
-            min-height:100vh;
-            background-color:#060913;
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
-                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.10), transparent 35%),
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-        }
+        body { font-family:system-ui,-apple-system,sans-serif; color:var(--text); margin:0; min-height:100vh; background-color:#060913; background-image: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%), radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.10), transparent 35%), linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px; }
         #login-screen { position:fixed; inset:0; background:rgba(6,9,19,0.92); backdrop-filter:blur(12px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
         .login-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px; width:100%; max-width:400px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6); }
         .login-box h2 { margin:0 0 8px; color:var(--accent); }
@@ -75,14 +63,14 @@
 <body>
     <div id="login-screen">
         <div class="login-box">
-            <h2 id="auth-title">📈 تسجيل الدخول</h2>
-            <p id="auth-sub">أدخل رقم جوالك وكلمة المرور</p>
+            <h2 id="auth-title">📈 تسجيل الدخول بالجوال</h2>
+            <p id="auth-sub">أدخل رقم جوالك لاستلام كود التحقق SMS</p>
             <div id="name-group" style="display:none;"><input type="text" id="auth-name" class="login-input" placeholder="الاسم الكامل"></div>
             <input type="tel" id="auth-phone" class="login-input" placeholder="رقم الجوال (05xxxxxxxx)" maxlength="10" dir="ltr">
-            <input type="password" id="auth-pass" class="login-input" placeholder="كلمة المرور">
-            <div id="otp-group" style="display:none;"><input type="text" id="auth-otp" class="login-input" placeholder="أدخل كود التحقق (4 أرقام)" maxlength="4" dir="ltr" style="border-color:#10b981;text-align:center;font-weight:bold;"></div>
-            <button type="button" class="login-btn" id="auth-submit" onclick="submitAuth()">دخول للمنصة</button>
-            <div><span class="switch-link" id="auth-switch" onclick="toggleAuthMode()">مستخدم جديد؟ أنشئ حسابك برقم الجوال</span></div>
+            <div id="otp-group" style="display:none;"><input type="text" id="auth-otp" class="login-input" placeholder="كود التحقق المرسل (6 أرقام)" maxlength="6" dir="ltr" style="border-color:#10b981;text-align:center;font-weight:bold;"></div>
+            <div id="recaptcha-container"></div>
+            <button type="button" class="login-btn" id="auth-submit" onclick="submitAuth()">إرسال كود التحقق SMS</button>
+            <div><span class="switch-link" id="auth-switch" onclick="toggleAuthMode()">مستخدم جديد؟ أنشئ حسابك الآن</span></div>
             <div id="auth-msg" class="login-msg"></div>
         </div>
     </div>
@@ -117,7 +105,7 @@
         </div>
     </div>
 
-    <script src="auth.js?v=6"></script>
-    <script src="app.js?v=10"></script>
+    <script type="module" src="auth.js?v=10"></script>
+    <script src="app.js?v=11"></script>
 </body>
 </html>
