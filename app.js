@@ -35,7 +35,7 @@ async function initApp() {
         const opts = allStocks.map(s => `<option value="${s.symbol}">${s.name} (${s.price} ${s.currency})</option>`).join('');
         if (document.getElementById('port-symbol')) document.getElementById('port-symbol').innerHTML = opts;
         if (document.getElementById('calc-symbol')) document.getElementById('calc-symbol').innerHTML = opts;
-        
+
         const header = document.querySelector('.top-header');
         if (header && !document.getElementById('acc-switcher')) {
             const div = document.createElement('div');
