@@ -31,15 +31,26 @@ window.initWalletSystem = function() {
     window.renderWalletUI();
 };
 
-window.addMoney = function() {
+window.manageFunds = function(isWithdraw) {
     const amt = parseFloat(document.getElementById('dep-amt').value);
     const cur = document.getElementById('dep-cur').value;
-    if (!amt || amt <= 0) return alert('أدخل مبلغاً صحيحاً');
+    if (!amt || amt <= 0) return alert('الرجاء إدخال مبلغ صحيح');
     const w = loadWallet();
-    if (cur === 'SAR') w.sar += amt; else w.usd += amt;
+
+    if (!isWithdraw) {
+        if (cur === 'SAR') w.sar = +(w.sar + amt).toFixed(2);
+        else w.usd = +(w.usd + amt).toFixed(2);
+        alert(`✅ تم إيداع ${amt.toLocaleString()} ${cur} بنجاح في حسابك الأساسي!`);
+    } else {
+        const bal = cur === 'SAR' ? w.sar : w.usd;
+        if (amt > bal) return alert(`❌ رصيدك النقدي غير كافٍ للسحب! المتوفر حالياً: ${bal.toLocaleString()} ${cur}`);
+        if (cur === 'SAR') w.sar = +(w.sar - amt).toFixed(2);
+        else w.usd = +(w.usd - amt).toFixed(2);
+        alert(`💸 تم تقديم طلب سحب ${amt.toLocaleString()} ${cur} بنجاح وخصمها من المحفظة!`);
+    }
+
     localStorage.setItem(wKey(), JSON.stringify(w));
     document.getElementById('dep-amt').value = '';
-    alert(`✅ تم إيداع ${amt} ${cur} في حسابك الأساسي!`);
     window.renderWalletUI();
 };
 
@@ -71,11 +82,19 @@ window.renderWalletUI = function() {
     let box = document.getElementById('w-banner');
     if (!box) { box = document.createElement('div'); box.id = 'w-banner'; pv.insertBefore(box, pv.firstChild); }
     box.innerHTML = accMode === 'live'
-        ? `<div style="background:rgba(56,189,248,0.12);padding:16px;border-radius:12px;border:1px solid #38bdf8;margin-bottom:16px;"><h3 style="margin:0 0 10px;color:#38bdf8;">💳 إضافة أموال للحساب الأساسي</h3><div class="form-row"><input type="number" id="dep-amt" class="login-input" placeholder="المبلغ"><select id="dep-cur"><option value="SAR">ريال سعودي (SAR)</option><option value="USD">دولار أمريكي (USD)</option></select><button type="button" class="login-btn" onclick="addMoney()">➕ إيداع الآن</button></div></div>`
+        ? `<div style="background:rgba(56,189,248,0.12);padding:16px;border-radius:12px;border:1px solid #38bdf8;margin-bottom:16px;">
+            <h3 style="margin:0 0 10px;color:#38bdf8;">💳 إدارة أموال الحساب الأساسي (إيداع وسحب)</h3>
+            <div class="form-row">
+                <input type="number" id="dep-amt" class="login-input" placeholder="المبلغ" min="1">
+                <select id="dep-cur"><option value="SAR">ريال سعودي (SAR)</option><option value="USD">دولار أمريكي (USD)</option></select>
+                <button type="button" class="login-btn" style="background:#10b981;" onclick="manageFunds(false)">➕ إيداع أموال</button>
+                <button type="button" class="login-btn" style="background:#f59e0b;color:#060913;" onclick="manageFunds(true)">💸 سحب أموال</button>
+            </div>
+           </div>`
         : `<div style="background:rgba(16,185,129,0.12);padding:12px 16px;border-radius:12px;border:1px solid #10b981;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;"><span style="color:#10b981;font-weight:bold;">🟢 وضع التدريب (أموال وهمية)</span><button type="button" onclick="localStorage.removeItem(wKey());renderWalletUI();" style="background:#10b981;color:#000;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;cursor:pointer;">تجديد الرصيد</button></div>`;
     if (document.getElementById('port-buy')) document.getElementById('port-buy').style.display = 'none';
     const b = document.querySelector('#portfolio-view .form-row .login-btn:last-of-type');
-    if (b && b.id !== 'b-exec' && !b.onclick.toString().includes('addMoney')) {
+    if (b && b.id !== 'b-exec' && !b.onclick.toString().includes('manageFunds')) {
         b.id = 'b-exec'; b.textContent = '🟢 شراء'; b.style.background = '#10b981'; b.onclick = () => window.execOrder(false);
         const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'login-btn'; sb.style.background = '#ef4444'; sb.textContent = '🔴 بيع'; sb.onclick = () => window.execOrder(true);
         b.parentNode.appendChild(sb);
