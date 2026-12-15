@@ -1,18 +1,14 @@
-const cdn = "https://www." + "https://gstatic.com";
-const { initializeApp } = await import(cdn + "firebase-app.js");
-const { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
-
 const firebaseConfig = {
     apiKey: "AIzaSyBo4aQTuUWwyIpaDqWw54PueyhNxZX2E-A",
-    authDomain: "sahm-app-84dd4." + "firebaseapp.com",
+    authDomain: "https://firebaseapp.com",
     projectId: "sahm-app-84dd4",
-    storageBucket: "sahm-app-84dd4." + "firebasestorage.app",
+    storageBucket: "sahm-app-84dd4.firebasestorage.app",
     messagingSenderId: "25398522832",
     appId: "1:25398522832:web:f8589f55bedc30abacffd5"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
 auth.languageCode = 'ar';
 
 let confirmationResult = null;
@@ -29,7 +25,7 @@ window.toggleAuthMode = function() {
     confirmationResult = null;
 };
 
-window.submitAuth = async function() {
+window.submitAuth = function() {
     const rawPhone = document.getElementById('auth-phone').value.trim();
     const name = document.getElementById('auth-name').value.trim();
     const otpInput = document.getElementById('auth-otp').value.trim();
@@ -56,33 +52,42 @@ window.submitAuth = async function() {
         msg.style.color = '#38bdf8';
         msg.style.display = 'block';
 
-        try {
-            if (!window.recaptchaVerifier) {
-                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { 'size': 'invisible' });
-            }
-            confirmationResult = await signInWithPhoneNumber(auth, formattedPhone, window.recaptchaVerifier);
-            document.getElementById('otp-group').style.display = 'block';
-            document.getElementById('auth-submit').textContent = 'تأكيد الكود والدخول';
-            msg.textContent = '✅ تم إرسال كود التحقق برسالة نصية إلى جوالك!';
-            msg.style.color = '#10b981';
-        } catch (error) {
-            msg.textContent = 'تعذر الإرسال: ' + error.message;
-            msg.style.color = '#ef4444';
+        if (!window.recaptchaVerifier) {
+            window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { 'size': 'invisible' });
         }
+
+        auth.signInWithPhoneNumber(formattedPhone, window.recaptchaVerifier)
+            .then(function(res) {
+                confirmationResult = res;
+                document.getElementById('otp-group').style.display = 'block';
+                document.getElementById('auth-submit').textContent = 'تأكيد الكود والدخول';
+                msg.textContent = '✅ تم إرسال كود التحقق برسالة نصية إلى جوالك!';
+                msg.style.color = '#10b981';
+            })
+            .catch(function(error) {
+                msg.textContent = 'تعذر الإرسال: ' + error.message;
+                msg.style.color = '#ef4444';
+            });
     } else {
-        try {
-            await confirmationResult.confirm(otpInput);
-            if (name) localStorage.setItem('name_' + formattedPhone, name);
-        } catch (error) {
-            msg.textContent = 'الكود المدخل غير صحيح، تأكد من الرسالة';
-            msg.style.color = '#ef4444';
-        }
+        confirmationResult.confirm(otpInput)
+            .then(function() {
+                if (name) localStorage.setItem('name_' + formattedPhone, name);
+            })
+            .catch(function() {
+                msg.textContent = 'الكود المدخل غير صحيح، تأكد من الرسالة';
+                msg.style.color = '#ef4444';
+            });
     }
 };
 
-window.logoutUser = () => signOut(auth).then(() => { localStorage.removeItem('current_user'); location.reload(); });
+window.logoutUser = function() {
+    auth.signOut().then(function() {
+        localStorage.removeItem('current_user');
+        location.reload();
+    });
+};
 
-onAuthStateChanged(auth, (user) => {
+auth.onAuthStateChanged(function(user) {
     if (user) {
         const savedName = localStorage.getItem('name_' + user.phoneNumber) || user.phoneNumber;
         localStorage.setItem('current_user', JSON.stringify({ name: savedName, email: user.phoneNumber }));
