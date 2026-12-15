@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-15 09:09 AM بتوقيت السعودية",
+  "updated_at": "2026-12-15 11:31 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
       "name": "المؤشر العام (تاسي)",
-      "price": 9992.91,
-      "prev_price": 9992.91,
-      "high": 0.0,
-      "low": 0.0,
-      "volume": 0,
+      "price": 9921.08,
+      "prev_price": 9921.08,
+      "high": 9991.39,
+      "low": 9908.63,
+      "volume": 42995079,
       "change": 0.0,
       "change_percent": 0.0,
       "dates": [
-        "12-14"
+        "12-15"
       ],
       "closes": [
-        9992.91
+        9921.08
       ]
     },
     {
@@ -80,13 +80,13 @@
       "name": "أرامكو السعودية",
       "market": "saudi",
       "currency": "SAR",
-      "price": NaN,
+      "price": 26.16,
       "prev_price": 26.68,
-      "high": NaN,
-      "low": NaN,
-      "volume": 3930861,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 26.4,
+      "low": 26.12,
+      "volume": 2821951,
+      "change": -0.52,
+      "change_percent": -1.95,
       "dates": [
         "11-16",
         "11-17",
@@ -108,7 +108,7 @@
         "12-09",
         "12-10",
         "12-13",
-        "12-14"
+        "12-15"
       ],
       "closes": [
         26.4,
@@ -131,7 +131,7 @@
         26.74,
         26.88,
         26.68,
-        NaN
+        26.16
       ]
     },
     {
@@ -139,13 +139,13 @@
       "name": "مصرف الراجحي",
       "market": "saudi",
       "currency": "SAR",
-      "price": NaN,
+      "price": 59.45,
       "prev_price": 60.5,
-      "high": NaN,
-      "low": NaN,
-      "volume": 3521755,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 59.95,
+      "low": 59.3,
+      "volume": 1124739,
+      "change": -1.05,
+      "change_percent": -1.74,
       "dates": [
         "11-16",
         "11-17",
@@ -167,7 +167,7 @@
         "12-09",
         "12-10",
         "12-13",
-        "12-14"
+        "12-15"
       ],
       "closes": [
         63.0,
@@ -190,7 +190,7 @@
         60.55,
         60.4,
         60.5,
-        NaN
+        59.45
       ]
     },
     {
@@ -198,13 +198,13 @@
       "name": "سابك",
       "market": "saudi",
       "currency": "SAR",
-      "price": NaN,
+      "price": 48.04,
       "prev_price": 49.12,
-      "high": NaN,
-      "low": NaN,
-      "volume": 894740,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 48.66,
+      "low": 47.9,
+      "volume": 251006,
+      "change": -1.08,
+      "change_percent": -2.2,
       "dates": [
         "11-16",
         "11-17",
@@ -226,7 +226,7 @@
         "12-09",
         "12-10",
         "12-13",
-        "12-14"
+        "12-15"
       ],
       "closes": [
         48.4,
@@ -249,7 +249,7 @@
         49.3,
         49.72,
         49.12,
-        NaN
+        48.04
       ]
     },
     {
