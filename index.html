@@ -76,19 +76,24 @@
     <div id="login-screen">
         <div class="login-box">
             <h2 id="auth-title">📈 تسجيل الدخول</h2>
-            <p id="auth-sub">أهلاً بعودتك، سجّل الدخول للمتابعة</p>
+            <p id="auth-sub">أدخل رقم جوالك وكلمة المرور</p>
             <div id="name-group" style="display:none;"><input type="text" id="auth-name" class="login-input" placeholder="الاسم الكامل"></div>
-            <input type="email" id="auth-email" class="login-input" placeholder="البريد الإلكتروني">
+            <input type="tel" id="auth-phone" class="login-input" placeholder="رقم الجوال (05xxxxxxxx)" maxlength="10" dir="ltr">
             <input type="password" id="auth-pass" class="login-input" placeholder="كلمة المرور">
+            <div id="otp-group" style="display:none;"><input type="text" id="auth-otp" class="login-input" placeholder="أدخل كود التحقق (4 أرقام)" maxlength="4" dir="ltr" style="border-color:#10b981;text-align:center;font-weight:bold;"></div>
             <button type="button" class="login-btn" id="auth-submit" onclick="submitAuth()">دخول للمنصة</button>
-            <div><span class="switch-link" id="auth-switch" onclick="toggleAuthMode()">مستخدم جديد؟ أنشئ حسابك الآن</span></div>
+            <div><span class="switch-link" id="auth-switch" onclick="toggleAuthMode()">مستخدم جديد؟ أنشئ حسابك برقم الجوال</span></div>
             <div id="auth-msg" class="login-msg"></div>
         </div>
     </div>
+
     <div id="app-content">
         <div class="indices-bar" id="indices-bar">جاري تحميل المؤشرات...</div>
         <div class="container">
-            <div class="top-header"><h1>📊 منصة الأسهم المتكاملة</h1><div class="user-bar"><span id="welcome-user" style="color:#38bdf8;font-weight:bold;"></span><button type="button" class="logout-btn" onclick="logoutUser()">تسجيل خروج</button></div></div>
+            <div class="top-header">
+                <h1>📊 منصة الأسهم المتكاملة</h1>
+                <div class="user-bar"><span id="welcome-user" style="color:#38bdf8;font-weight:bold;"></span><button type="button" class="logout-btn" onclick="logoutUser()">تسجيل خروج</button></div>
+            </div>
             <div class="update-time" id="last-updated">جاري التحديث...</div>
             <div class="tabs">
                 <button type="button" class="tab-btn active" onclick="filterMarket('all',this)">الكل (30)</button>
@@ -100,3 +105,19 @@
                 <button type="button" class="tab-btn" onclick="filterMarket('calc',this)">🧮 حاسبة التعديل</button>
             </div>
             <div id="market-view"><input type="text" class="search-box" id="search-input" placeholder="ابحث في 30 سهماً وصندوقاً..." oninput="renderStocks()"><div class="grid" id="stocks-grid"></div></div>
+            <div id="portfolio-view" style="display:none;"><div class="grid" id="port-summary" style="margin-bottom:20px;"></div><div style="background:var(--card);padding:18px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px;"><h3 style="margin-top:0;color:var(--accent);">➕ إضافة صفقة إلى محفظتي</h3><div class="form-row"><select id="port-symbol"></select><input type="number" id="port-qty" class="login-input" placeholder="الكمية"><input type="number" step="0.01" id="port-buy" class="login-input" placeholder="سعر الشراء"><button type="button" class="login-btn" onclick="addPortfolioItem()">إضافة</button></div></div><div style="overflow-x:auto;"><table><thead><tr><th>السهم</th><th>الكمية</th><th>سعر الشراء</th><th>السعر الحالي</th><th>الربح/الخسارة</th><th>حذف</th></tr></thead><tbody id="port-list"></tbody></table></div></div>
+            <div id="calc-view" style="display:none;"><div style="background:var(--card);padding:20px;border-radius:14px;border:1px solid var(--border);max-width:500px;margin:0 auto;"><h3 style="margin-top:0;color:var(--accent);">🧮 حاسبة تعديل متوسط التكلفة</h3><select id="calc-symbol"></select><input type="number" id="calc-old-qty" class="login-input" placeholder="الكمية الحالية"><input type="number" step="0.01" id="calc-old-price" class="login-input" placeholder="متوسط السعر الحالي"><input type="number" id="calc-new-qty" class="login-input" placeholder="الكمية الجديدة"><input type="number" step="0.01" id="calc-new-price" class="login-input" placeholder="سعر الشراء الجديد"><button type="button" class="login-btn" onclick="calculateAverage()">احسب المتوسط</button><div id="calc-result"></div></div></div>
+        </div>
+    </div>
+
+    <div class="modal" id="chart-modal" onclick="if(event.target===this)closeChart()">
+        <div class="modal-content">
+            <div class="modal-header"><strong id="modal-title">الرسم البياني</strong><button type="button" class="close-btn" onclick="closeChart()">إغلاق ✕</button></div>
+            <div id="tv-chart-container"></div>
+        </div>
+    </div>
+
+    <script src="auth.js?v=6"></script>
+    <script src="app.js?v=10"></script>
+</body>
+</html>
