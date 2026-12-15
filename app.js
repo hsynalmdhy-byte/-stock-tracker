@@ -103,7 +103,48 @@ function addPortfolioItem(isSell = false) {
         const h = w.holdings[sym] || { qty: 0, avg: 0 };
         w.holdings[sym] = { qty: h.qty + qty, avg: +(((h.qty * h.avg) + total) / (h.qty + qty)).toFixed(2) };
         alert(`✅ تم شراء ${qty} سهم في ${s.name}`);
-    } else {
+    } else {        actionBox.innerHTML = `<div style="background:rgba(16,185,129,0.12);padding:14px 18px;border-radius:12px;border:1px solid rgba(16,185,129,0.4);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;"><span style="color:#10b981;font-weight:bold;">🟢 أنت تتداول في الحساب التجريبي (أموال وهمية)</span><button type="button" onclick="localStorage.removeItem(uKey('wallet'));renderPortfolio();" style="background:#10b981;color:#060913;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer;">🔄 تجديد الرصيد</button></div>`;
+    }
+    if (document.getElementById('port-buy')) document.getElementById('port-buy').style.display = 'none';
+    const addBtn = document.querySelector('#portfolio-view .form-row .login-btn:last-of-type');
+    if (addBtn && addBtn.id !== 'buy-exec-btn' && !addBtn.onclick.toString().includes('depositFunds')) {
+        addBtn.id = 'buy-exec-btn'; addBtn.textContent = '🟢 شراء'; addBtn.style.background = '#10b981';
+        if (!document.getElementById('sell-btn-dyn')) {
+            const sb = document.createElement('button');
+            sb.id = 'sell-btn-dyn'; sb.type = 'button'; sb.className = 'login-btn'; sb.style.background = '#ef4444'; sb.textContent = '🔴 بيع';
+            sb.onclick = () => addPortfolioItem(true);
+            addBtn.parentNode.appendChild(sb);
+        }
+    }
+    let stkSar = 0, stkUsd = 0;
+    document.getElementById('port-list').innerHTML = Object.entries(w.holdings).map(([sym, h]) => {
+        const s = allStocks.find(x => x.symbol === sym) || { name: sym, price: h.avg, currency: 'SAR' };
+        const val = s.price * h.qty, cost = h.avg * h.qty, pl = val - cost, pct = ((pl / cost) * 100).toFixed(2);
+        if (s.currency === 'SAR') stkSar += val; else stkUsd += val;
+        return `<tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td><strong>${s.name}</strong></td><td>${h.qty}</td><td>${h.avg}</td><td>${s.price}</td><td style="color:${pl>=0?'#10b981':'#ef4444'};direction:ltr;font-weight:bold;">${pl>=0?'+':''}${pl.toFixed(2)} (${pct}%)</td><td>-</td></tr>`;
+    }).join('') || '<tr><td colspan="6" style="text-align:center;padding:20px;color:#94a3b8;">لا توجد أسهم في هذا الحساب حالياً</td></tr>';
+
+    const lbl = accountMode === 'demo' ? '(تجريبي)' : '(أساسي)';
+    document.getElementById('port-summary').innerHTML = `<div class="card"><div>🇸🇦 الرصيد السعودي ${lbl}</div><div class="main-price" style="font-size:1.3rem;color:#38bdf8;">${w.sar.toLocaleString()} SAR</div><div style="font-size:0.85rem;color:#94a3b8;">قيمة الأسهم: ${stkSar.toFixed(2)} SAR</div></div><div class="card"><div>🇺🇸 الرصيد الأمريكي ${lbl}</div><div class="main-price" style="font-size:1.3rem;color:#4ade80;">${w.usd.toLocaleString()} USD</div><div style="font-size:0.85rem;color:#94a3b8;">قيمة الأسهم: ${stkUsd.toFixed(2)} USD</div></div>`;
+}
+function calculateAverage() {
+    const s = allStocks.find(x=>x.symbol===document.getElementById('calc-symbol').value);
+    const oq = +document.getElementById('calc-old-qty').value||0, op = +document.getElementById('calc-old-price').value||0, nq = +document.getElementById('calc-new-qty').value||0, np = +document.getElementById('calc-new-price').value||(s?s.price:0);
+    if (oq+nq <= 0) return;
+    const avg = ((oq*op)+(nq*np))/(oq+nq);
+    document.getElementById('calc-result').innerHTML = `<div style="background:rgba(15,23,42,0.8);padding:15px;border-radius:10px;border:1px solid #38bdf8;margin-top:15px;text-align:center;"><div>المتوسط الجديد: <strong style="color:#38bdf8;font-size:1.5rem;">${avg.toFixed(2)} ${s?s.currency:''}</strong></div></div>`;
+}
+function openChart(sym) {
+    const s = allStocks.find(x=>x.symbol===sym); if (!s) return;
+    document.getElementById('modal-title').textContent = `${s.name} (${s.symbol})`;
+    document.getElementById('chart-modal').classList.add('open');
+    const p = s.closes || [s.prev_price, s.price], min = Math.min(...p), max = Math.max(...p), span = (max-min)||1, col = p[p.length-1]>=p[0]?'#10b981':'#ef4444';
+    const pts = p.map((v,i)=>`${40+(i/Math.max(1,p.length-1))*720},${300-((v-min)/span)*260}`).join(' ');
+    document.getElementById('tv-chart-container').innerHTML = `<svg viewBox="0 0 800 340" style="width:100%;height:100%;padding:20px;"><polyline fill="none" stroke="${col}" stroke-width="4" points="${pts}"/><text x="35" y="45" fill="#94a3b8" text-anchor="end">${max}</text><text x="35" y="300" fill="#94a3b8" text-anchor="end">${min}</text></svg>`;
+}
+function closeChart() { document.getElementById('chart-modal').classList.remove('open'); }
+initApp();
+
         const h = w.holdings[sym];
         if (!h || h.qty < qty) return alert(`لا تملك كمية كافية للبيع!`);
         if (isSar) w.sar = +(w.sar + total).toFixed(2); else w.usd = +(w.usd + total).toFixed(2);
