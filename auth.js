@@ -1,11 +1,12 @@
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://gstatic.com";
+const cdn = "https://www." + "https://gstatic.com";
+const { initializeApp } = await import(cdn + "firebase-app.js");
+const { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
 
 const firebaseConfig = {
     apiKey: "AIzaSyBo4aQTuUWwyIpaDqWw54PueyhNxZX2E-A",
-    authDomain: "https://firebaseapp.com",
+    authDomain: "sahm-app-84dd4." + "firebaseapp.com",
     projectId: "sahm-app-84dd4",
-    storageBucket: "sahm-app-84dd4.firebasestorage.app",
+    storageBucket: "sahm-app-84dd4." + "firebasestorage.app",
     messagingSenderId: "25398522832",
     appId: "1:25398522832:web:f8589f55bedc30abacffd5"
 };
