@@ -2,7 +2,6 @@ let allStocks = [], currentMarket = 'all', accountMode = 'demo';
 const fmtVol = v => !v ? '--' : v >= 1e6 ? (v/1e6).toFixed(2)+'M' : v >= 1e3 ? (v/1e3).toFixed(1)+'K' : v;
 const uKey = k => `${(JSON.parse(localStorage.getItem('current_user')||'{"email":"g"}')).email}_${accountMode}_${k}`;
 const favKey = () => `${(JSON.parse(localStorage.getItem('current_user')||'{"email":"g"}')).email}_favs`;
-
 function getWallet() {
     let w = JSON.parse(localStorage.getItem(uKey('wallet')) || 'null');
     if (!w) {
@@ -11,7 +10,6 @@ function getWallet() {
     }
     return w;
 }
-
 window.switchAccountMode = function(mode) {
     accountMode = mode;
     const isDemo = mode === 'demo';
@@ -21,7 +19,6 @@ window.switchAccountMode = function(mode) {
     document.getElementById('btn-mode-live').style.color = !isDemo ? '#060913' : '#94a3b8';
     renderPortfolio();
 };
-
 async function initApp() {
     try {
         const res = await fetch('prices.json?t=' + Date.now());
@@ -35,7 +32,6 @@ async function initApp() {
         const opts = allStocks.map(s => `<option value="${s.symbol}">${s.name} (${s.price} ${s.currency})</option>`).join('');
         if (document.getElementById('port-symbol')) document.getElementById('port-symbol').innerHTML = opts;
         if (document.getElementById('calc-symbol')) document.getElementById('calc-symbol').innerHTML = opts;
-
         const header = document.querySelector('.top-header');
         if (header && !document.getElementById('acc-switcher')) {
             const div = document.createElement('div');
@@ -48,7 +44,6 @@ async function initApp() {
         renderPortfolio();
     } catch (e) { document.getElementById('last-updated').textContent = 'بانتظار تحديث البيانات'; }
 }
-
 function filterMarket(m, btn) {
     currentMarket = m;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -58,7 +53,6 @@ function filterMarket(m, btn) {
     document.getElementById('calc-view').style.display = m==='calc' ? 'block' : 'none';
     if (m==='portfolio') renderPortfolio(); else if (m!=='calc') renderStocks();
 }
-
 function toggleFav(e, sym) {
     e.stopPropagation();
     let favs = JSON.parse(localStorage.getItem(favKey()) || '[]');
@@ -66,7 +60,6 @@ function toggleFav(e, sym) {
     localStorage.setItem(favKey(), JSON.stringify(favs));
     renderStocks();
 }
-
 function quickBuy(e, sym) {
     e.stopPropagation();
     const tabs = document.querySelectorAll('.tab-btn');
@@ -74,7 +67,6 @@ function quickBuy(e, sym) {
     if (document.getElementById('port-symbol')) document.getElementById('port-symbol').value = sym;
     if (document.getElementById('port-qty')) document.getElementById('port-qty').focus();
 }
-
 function renderStocks() {
     const grid = document.getElementById('stocks-grid');
     const q = document.getElementById('search-input').value.toLowerCase();
@@ -86,7 +78,6 @@ function renderStocks() {
         return `<div class="card" onclick="openChart('${s.symbol}')"><div class="card-header"><div><div class="stock-name"><span onclick="toggleFav(event,'${s.symbol}')" style="margin-left:6px;">${favs.includes(s.symbol)?'⭐':'☆'}</span>${s.name}</div><div class="stock-symbol">${s.symbol}</div></div><div class="badge ${cls}">${arr} ${sign}${ch} (${sign}${pct}%)</div></div><div class="price-row"><span class="main-price">${s.price}</span><span class="currency">${s.currency}</span></div><div class="range-box"><div class="range-labels"><span>أدنى: ${low}</span><span>أعلى: ${high}</span></div><div class="range-bar"><div class="range-fill" style="width:${bar}%"></div></div></div><div class="card-footer"><span>السابق: <strong>${s.prev_price??'--'}</strong></span><button type="button" onclick="quickBuy(event,'${s.symbol}')" style="background:#10b981;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:bold;">⚡ شراء/بيع</button><span class="chart-hint">📈 الشارت</span></div></div>`;
     }).join('');
 }
-
 window.depositFunds = function() {
     const amt = parseFloat(document.getElementById('dep-amount').value);
     const curr = document.getElementById('dep-currency').value;
@@ -99,14 +90,12 @@ window.depositFunds = function() {
     alert(`✅ تم إيداع ${amt.toLocaleString()} ${curr} بنجاح في حسابك الأساسي عبر (${method})!`);
     renderPortfolio();
 };
-
 function addPortfolioItem(isSell = false) {
     const sym = document.getElementById('port-symbol').value;
     const qty = parseInt(document.getElementById('port-qty').value);
     const s = allStocks.find(x => x.symbol === sym);
     if (!s || !qty || qty <= 0) return alert('الرجاء إدخال كمية صحيحة');
     const w = getWallet(), total = +(s.price * qty).toFixed(2), isSar = s.currency === 'SAR';
-
     if (!isSell) {
         const bal = isSar ? w.sar : w.usd;
         if (total > bal) return alert(`رصيدك غير كافٍ! المتوفر: ${bal} ${s.currency}`);
@@ -126,7 +115,6 @@ function addPortfolioItem(isSell = false) {
     document.getElementById('port-qty').value = '';
     renderPortfolio();
 }
-
 function renderPortfolio() {
     const w = getWallet(), portView = document.getElementById('portfolio-view');
     let actionBox = document.getElementById('account-action-box');
@@ -135,7 +123,6 @@ function renderPortfolio() {
         actionBox.id = 'account-action-box';
         portView.insertBefore(actionBox, portView.firstChild);
     }
-
     if (accountMode === 'live') {
         actionBox.innerHTML = `<div style="background:linear-gradient(135deg, rgba(56,189,248,0.15), rgba(19,26,42,0.9));padding:18px;border-radius:14px;border:1px solid #38bdf8;margin-bottom:20px;"><h3 style="margin:0 0 12px;color:#38bdf8;">💳 إضافة أموال (إيداع في الحساب الأساسي)</h3><div class="form-row"><input type="number" id="dep-amount" class="login-input" placeholder="المبلغ" min="1"><select id="dep-currency"><option value="SAR">ريال سعودي (SAR)</option><option value="USD">دولار أمريكي (USD)</option></select><select id="dep-method"><option value="مدى (mada)">مدى (mada)</option><option value="Apple Pay">Apple Pay</option><option value="تحويل بنكي">تحويل بنكي</option></select><button type="button" class="login-btn" onclick="depositFunds()">➕ إيداع الآن</button></div></div>`;
     } else {
