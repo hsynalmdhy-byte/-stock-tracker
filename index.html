@@ -63,13 +63,12 @@
 <body>
     <div id="login-screen">
         <div class="login-box">
-            <h2 id="auth-title">📈 تسجيل الدخول بالجوال</h2>
-            <p id="auth-sub">أدخل رقم جوالك لاستلام كود التحقق SMS</p>
+            <h2 id="auth-title">📈 تسجيل الدخول</h2>
+            <p id="auth-sub">أدخل بريدك الإلكتروني وكلمة المرور</p>
             <div id="name-group" style="display:none;"><input type="text" id="auth-name" class="login-input" placeholder="الاسم الكامل"></div>
-            <input type="tel" id="auth-phone" class="login-input" placeholder="رقم الجوال (05xxxxxxxx)" maxlength="10" dir="ltr">
-            <div id="otp-group" style="display:none;"><input type="text" id="auth-otp" class="login-input" placeholder="كود التحقق المرسل (6 أرقام)" maxlength="6" dir="ltr" style="border-color:#10b981;text-align:center;font-weight:bold;"></div>
-            <div id="recaptcha-container"></div>
-            <button type="button" class="login-btn" id="auth-submit" onclick="submitAuth()">إرسال كود التحقق SMS</button>
+            <input type="email" id="auth-email" class="login-input" placeholder="البريد الإلكتروني" dir="ltr">
+            <input type="password" id="auth-pass" class="login-input" placeholder="كلمة المرور (6 أحرف فأكثر)" dir="ltr">
+            <button type="button" class="login-btn" id="auth-submit" onclick="submitAuth()">دخول للمنصة</button>
             <div><span class="switch-link" id="auth-switch" onclick="toggleAuthMode()">مستخدم جديد؟ أنشئ حسابك الآن</span></div>
             <div id="auth-msg" class="login-msg"></div>
         </div>
@@ -105,9 +104,7 @@
         </div>
     </div>
 
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
-    <script src="auth.js?v=15"></script>
-    <script src="app.js?v=15"></script>
+    <script src="auth.js?v=18"></script>
+    <script src="app.js?v=18"></script>
 </body>
 </html>
