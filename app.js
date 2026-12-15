@@ -6,9 +6,7 @@ const favKey = () => `${(JSON.parse(localStorage.getItem('current_user')||'{"ema
 function getWallet() {
     let w = JSON.parse(localStorage.getItem(uKey('wallet')) || 'null');
     if (!w) {
-        w = accountMode === 'demo'
-            ? { sar: 100000, usd: 25000, holdings: {}, history: [] }
-            : { sar: 0, usd: 0, holdings: {}, history: [] };
+        w = accountMode === 'demo' ? { sar: 100000, usd: 25000, holdings: {} } : { sar: 0, usd: 0, holdings: {} };
         localStorage.setItem(uKey('wallet'), JSON.stringify(w));
     }
     return w;
@@ -37,25 +35,20 @@ async function initApp() {
         const opts = allStocks.map(s => `<option value="${s.symbol}">${s.name} (${s.price} ${s.currency})</option>`).join('');
         if (document.getElementById('port-symbol')) document.getElementById('port-symbol').innerHTML = opts;
         if (document.getElementById('calc-symbol')) document.getElementById('calc-symbol').innerHTML = opts;
-        injectAccountSwitcher();
+        
+        const header = document.querySelector('.top-header');
+        if (header && !document.getElementById('acc-switcher')) {
+            const div = document.createElement('div');
+            div.id = 'acc-switcher';
+            div.style.cssText = 'display:flex;background:rgba(6,9,19,0.9);border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:3px;gap:4px;';
+            div.innerHTML = `<button type="button" id="btn-mode-demo" onclick="switchAccountMode('demo')" style="background:#10b981;color:#060913;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:pointer;">🟢 حساب تجريبي</button><button type="button" id="btn-mode-live" onclick="switchAccountMode('live')" style="background:transparent;color:#94a3b8;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:pointer;">🔵 حساب أساسي</button>`;
+            header.insertBefore(div, header.children[1]);
+        }
         renderStocks();
         renderPortfolio();
     } catch (e) { document.getElementById('last-updated').textContent = 'بانتظار تحديث البيانات'; }
 }
 
-function injectAccountSwitcher() {
-    const header = document.querySelector('.top-header');
-    if (header && !document.getElementById('acc-switcher')) {
-        const div = document.createElement('div');
-        div.id = 'acc-switcher';
-        div.style.cssText = 'display:flex;background:rgba(6,9,19,0.9);border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:3px;gap:4px;';
-        div.innerHTML = `
-            <button type="button" id="btn-mode-demo" onclick="switchAccountMode('demo')" style="background:#10b981;color:#060913;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:pointer;">🟢 حساب تجريبي</button>
-            <button type="button" id="btn-mode-live" onclick="switchAccountMode('live')" style="background:transparent;color:#94a3b8;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:pointer;">🔵 حساب أساسي</button>
-        `;
-        header.insertBefore(div, header.children[1]);
-    }
-}
 function filterMarket(m, btn) {
     currentMarket = m;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -100,8 +93,7 @@ window.depositFunds = function() {
     const method = document.getElementById('dep-method').value;
     if (!amt || amt <= 0) return alert('الرجاء إدخال مبلغ صحيح للإيداع');
     const w = getWallet();
-    if (curr === 'SAR') w.sar = +(w.sar + amt).toFixed(2);
-    else w.usd = +(w.usd + amt).toFixed(2);
+    if (curr === 'SAR') w.sar = +(w.sar + amt).toFixed(2); else w.usd = +(w.usd + amt).toFixed(2);
     localStorage.setItem(uKey('wallet'), JSON.stringify(w));
     document.getElementById('dep-amount').value = '';
     alert(`✅ تم إيداع ${amt.toLocaleString()} ${curr} بنجاح في حسابك الأساسي عبر (${method})!`);
@@ -113,25 +105,22 @@ function addPortfolioItem(isSell = false) {
     const qty = parseInt(document.getElementById('port-qty').value);
     const s = allStocks.find(x => x.symbol === sym);
     if (!s || !qty || qty <= 0) return alert('الرجاء إدخال كمية صحيحة');
-
-    const w = getWallet();
-    const total = +(s.price * qty).toFixed(2);
-    const isSar = s.currency === 'SAR';
+    const w = getWallet(), total = +(s.price * qty).toFixed(2), isSar = s.currency === 'SAR';
 
     if (!isSell) {
         const bal = isSar ? w.sar : w.usd;
-        if (total > bal) return alert(`رصيدك غير كافٍ في الحساب ${accountMode==='demo'?'التجريبي':'الأساسي'}! المتوفر: ${bal} ${s.currency}`);
+        if (total > bal) return alert(`رصيدك غير كافٍ! المتوفر: ${bal} ${s.currency}`);
         if (isSar) w.sar = +(w.sar - total).toFixed(2); else w.usd = +(w.usd - total).toFixed(2);
         const h = w.holdings[sym] || { qty: 0, avg: 0 };
         w.holdings[sym] = { qty: h.qty + qty, avg: +(((h.qty * h.avg) + total) / (h.qty + qty)).toFixed(2) };
-        alert(`✅ تم شراء ${qty} سهم في ${s.name} بسعر ${s.price}`);
+        alert(`✅ تم شراء ${qty} سهم في ${s.name}`);
     } else {
         const h = w.holdings[sym];
-        if (!h || h.qty < qty) return alert(`لا تملك كمية كافية للبيع! تملك: ${h ? h.qty : 0}`);
+        if (!h || h.qty < qty) return alert(`لا تملك كمية كافية للبيع!`);
         if (isSar) w.sar = +(w.sar + total).toFixed(2); else w.usd = +(w.usd + total).toFixed(2);
         h.qty -= qty;
         if (h.qty === 0) delete w.holdings[sym];
-        alert(`✅ تم بيع ${qty} سهم في ${s.name} وإضافة ${total} ${s.currency} لرصيدك`);
+        alert(`✅ تم بيع ${qty} سهم في ${s.name}`);
     }
     localStorage.setItem(uKey('wallet'), JSON.stringify(w));
     document.getElementById('port-qty').value = '';
@@ -139,10 +128,7 @@ function addPortfolioItem(isSell = false) {
 }
 
 function renderPortfolio() {
-    const w = getWallet();
-    const portView = document.getElementById('portfolio-view');
-
-    // إنشاء صندوق الإيداع للحساب الأساسي أو شريط الحالة للحساب التجريبي
+    const w = getWallet(), portView = document.getElementById('portfolio-view');
     let actionBox = document.getElementById('account-action-box');
     if (!actionBox && portView) {
         actionBox = document.createElement('div');
@@ -151,56 +137,5 @@ function renderPortfolio() {
     }
 
     if (accountMode === 'live') {
-        actionBox.innerHTML = `
-            <div style="background:linear-gradient(135deg, rgba(56,189,248,0.15), rgba(19,26,42,0.9));padding:18px;border-radius:14px;border:1px solid #38bdf8;margin-bottom:20px;">
-                <h3 style="margin:0 0 12px;color:#38bdf8;">💳 إضافة أموال (إيداع في الحساب الأساسي)</h3>
-                <div class="form-row">
-                    <input type="number" id="dep-amount" class="login-input" placeholder="المبلغ المراد إيداعه" min="1">
-                    <select id="dep-currency"><option value="SAR">ريال سعودي (SAR)</option><option value="USD">دولار أمريكي (USD)</option></select>
-                    <select id="dep-method"><option value="مدى (mada)">بطاقة مدى (mada)</option><option value="Apple Pay">Apple Pay</option><option value="تحويل بنكي">تحويل بنكي</option></select>
-                    <button type="button" class="login-btn" onclick="depositFunds()">➕ إيداع الرصيد الآن</button>
-                </div>
-            </div>`;
+        actionBox.innerHTML = `<div style="background:linear-gradient(135deg, rgba(56,189,248,0.15), rgba(19,26,42,0.9));padding:18px;border-radius:14px;border:1px solid #38bdf8;margin-bottom:20px;"><h3 style="margin:0 0 12px;color:#38bdf8;">💳 إضافة أموال (إيداع في الحساب الأساسي)</h3><div class="form-row"><input type="number" id="dep-amount" class="login-input" placeholder="المبلغ" min="1"><select id="dep-currency"><option value="SAR">ريال سعودي (SAR)</option><option value="USD">دولار أمريكي (USD)</option></select><select id="dep-method"><option value="مدى (mada)">مدى (mada)</option><option value="Apple Pay">Apple Pay</option><option value="تحويل بنكي">تحويل بنكي</option></select><button type="button" class="login-btn" onclick="depositFunds()">➕ إيداع الآن</button></div></div>`;
     } else {
-        actionBox.innerHTML = `
-            <div style="background:rgba(16,185,129,0.12);padding:14px 18px;border-radius:12px;border:1px solid rgba(16,185,129,0.4);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-                <span style="color:#10b981;font-weight:bold;">🟢 أنت تتداول الآن في الحساب التجريبي (أموال وهمية للتدريب)</span>
-                <button type="button" onclick="localStorage.removeItem(uKey('wallet'));renderPortfolio();" style="background:#10b981;color:#060913;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer;">🔄 تجديد الرصيد الوهمي</button>
-            </div>`;
-    }
-
-    if (document.getElementById('port-buy')) document.getElementById('port-buy').style.display = 'none';
-    const addBtn = document.querySelector('#portfolio-view .form-row .login-btn:last-of-type');
-    if (addBtn && addBtn.id !== 'buy-exec-btn' && !addBtn.onclick.toString().includes('depositFunds')) {
-        addBtn.id = 'buy-exec-btn';
-        addBtn.textContent = '🟢 تنفيذ شراء';
-        addBtn.style.background = '#10b981';
-        if (!document.getElementById('sell-btn-dyn')) {
-            const sb = document.createElement('button');
-            sb.id = 'sell-btn-dyn';
-            sb.type = 'button';
-            sb.className = 'login-btn';
-            sb.style.background = '#ef4444';
-            sb.textContent = '🔴 تنفيذ بيع';
-            sb.onclick = () => addPortfolioItem(true);
-            addBtn.parentNode.appendChild(sb);
-        }
-    }
-
-    let stkSar = 0, stkUsd = 0;
-    document.getElementById('port-list').innerHTML = Object.entries(w.holdings).map(([sym, h]) => {
-        const s = allStocks.find(x => x.symbol === sym) || { name: sym, price: h.avg, currency: 'SAR' };
-        const val = s.price * h.qty, cost = h.avg * h.qty, pl = val - cost, pct = ((pl / cost) * 100).toFixed(2);
-        if (s.currency === 'SAR') stkSar += val; else stkUsd += val;
-        return `<tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td><strong>${s.name}</strong></td><td>${h.qty}</td><td>${h.avg}</td><td>${s.price}</td><td style="color:${pl>=0?'#10b981':'#ef4444'};direction:ltr;font-weight:bold;">${pl>=0?'+':''}${pl.toFixed(2)} (${pct}%)</td><td>-</td></tr>`;
-    }).join('') || '<tr><td colspan="6" style="text-align:center;padding:20px;color:#94a3b8;">لا توجد أسهم في هذا الحساب حالياً</td></tr>';
-
-    const modeLabel = accountMode === 'demo' ? '(تجريبي)' : '(أساسي)';
-    document.getElementById('port-summary').innerHTML = `
-        <div class="card"><div>🇸🇦 الرصيد السعودي ${modeLabel}</div><div class="main-price" style="font-size:1.3rem;color:#38bdf8;">${w.sar.toLocaleString()} SAR</div><div style="font-size:0.85rem;color:#94a3b8;">قيمة الأسهم: ${stkSar.toFixed(2)} SAR</div></div>
-        <div class="card"><div>🇺🇸 الرصيد الأمريكي ${modeLabel}</div><div class="main-price" style="font-size:1.3rem;color:#4ade80;">${w.usd.toLocaleString()} USD</div><div style="font-size:0.85rem;color:#94a3b8;">قيمة الأسهم: ${stkUsd.toFixed(2)} USD</div></div>
-    `;
-}
-
-function calculateAverage() {
-    const s = allStocks.find(x=>x.symbol===document.getElementById('calc-symbol').value);
