@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 03:09 AM بتوقيت السعودية",
+  "updated_at": "2026-12-16 04:38 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -86,13 +86,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3716.0,
+      "price": 3707.0,
       "prev_price": 3689.6,
       "high": 3727.2,
-      "low": 3714.7,
-      "volume": 3217,
-      "change": 26.4,
-      "change_percent": 0.72,
+      "low": 3706.7,
+      "volume": 7146,
+      "change": 17.4,
+      "change_percent": 0.47,
       "closes": [
         3853.0,
         3864.2,
@@ -114,7 +114,7 @@
         3745.8,
         3743.7,
         3689.6,
-        3716.0
+        3707.0
       ]
     }
   ],
@@ -568,13 +568,13 @@
       "name": "آبل (Apple)",
       "market": "us",
       "currency": "USD",
-      "price": 327.68,
+      "price": NaN,
       "prev_price": 332.67,
-      "high": 333.37,
-      "low": 327.63,
+      "high": NaN,
+      "low": NaN,
       "volume": 39657586,
-      "change": -4.99,
-      "change_percent": -1.5,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         352.78,
         351.91,
@@ -596,7 +596,7 @@
         341.43,
         338.65,
         332.67,
-        327.68
+        NaN
       ]
     },
     {
@@ -604,13 +604,13 @@
       "name": "إنفيديا (NVIDIA)",
       "market": "us",
       "currency": "USD",
-      "price": 119.22,
+      "price": NaN,
       "prev_price": 123.62,
-      "high": 123.57,
-      "low": 119.11,
+      "high": NaN,
+      "low": NaN,
       "volume": 296020776,
-      "change": -4.4,
-      "change_percent": -3.56,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         155.89,
         155.21,
@@ -632,7 +632,7 @@
         125.57,
         127.53,
         123.62,
-        119.22
+        NaN
       ]
     },
     {
@@ -640,13 +640,13 @@
       "name": "مايكروسوفت (Microsoft)",
       "market": "us",
       "currency": "USD",
-      "price": 422.28,
+      "price": NaN,
       "prev_price": 428.19,
-      "high": 436.3,
-      "low": 421.42,
+      "high": NaN,
+      "low": NaN,
       "volume": 30524685,
-      "change": -5.91,
-      "change_percent": -1.38,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         516.99,
         505.26,
@@ -668,7 +668,7 @@
         441.6,
         439.91,
         428.19,
-        422.28
+        NaN
       ]
     },
     {
@@ -676,13 +676,13 @@
       "name": "أمازون (Amazon)",
       "market": "us",
       "currency": "USD",
-      "price": 250.87,
+      "price": NaN,
       "prev_price": 253.28,
-      "high": 259.52,
-      "low": 250.82,
+      "high": NaN,
+      "low": NaN,
       "volume": 37150929,
-      "change": -2.41,
-      "change_percent": -0.95,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         257.75,
         257.89,
@@ -704,7 +704,7 @@
         249.89,
         252.39,
         253.28,
-        250.87
+        NaN
       ]
     },
     {
@@ -712,13 +712,13 @@
       "name": "تسلا (Tesla)",
       "market": "us",
       "currency": "USD",
-      "price": 366.18,
+      "price": NaN,
       "prev_price": 362.57,
-      "high": 379.02,
-      "low": 365.65,
+      "high": NaN,
+      "low": NaN,
       "volume": 30930551,
-      "change": 3.61,
-      "change_percent": 1.0,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         379.74,
         380.11,
@@ -740,7 +740,7 @@
         347.87,
         349.17,
         362.57,
-        366.18
+        NaN
       ]
     },
     {
@@ -748,13 +748,13 @@
       "name": "ميتا (Meta)",
       "market": "us",
       "currency": "USD",
-      "price": 657.72,
+      "price": NaN,
       "prev_price": 659.14,
-      "high": 678.41,
-      "low": 657.71,
+      "high": NaN,
+      "low": NaN,
       "volume": 11810259,
-      "change": -1.42,
-      "change_percent": -0.22,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         625.93,
         618.4,
@@ -776,7 +776,7 @@
         648.84,
         686.82,
         659.14,
-        657.72
+        NaN
       ]
     },
     {
@@ -784,13 +784,13 @@
       "name": "ألفابت (Google)",
       "market": "us",
       "currency": "USD",
-      "price": 262.57,
+      "price": NaN,
       "prev_price": 266.59,
-      "high": 270.32,
-      "low": 262.23,
+      "high": NaN,
+      "low": NaN,
       "volume": 29540183,
-      "change": -4.02,
-      "change_percent": -1.51,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         283.5,
         279.98,
@@ -812,7 +812,7 @@
         271.98,
         268.85,
         266.59,
-        262.57
+        NaN
       ]
     },
     {
@@ -820,13 +820,13 @@
       "name": "إيه إم دي (AMD)",
       "market": "us",
       "currency": "USD",
-      "price": 415.79,
+      "price": NaN,
       "prev_price": 408.5,
-      "high": 426.25,
-      "low": 403.69,
+      "high": NaN,
+      "low": NaN,
       "volume": 23622400,
-      "change": 7.29,
-      "change_percent": 1.78,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         504.28,
         503.41,
@@ -848,7 +848,7 @@
         407.45,
         420.28,
         408.5,
-        415.79
+        NaN
       ]
     },
     {
@@ -856,13 +856,13 @@
       "name": "هانيويل (Honeywell)",
       "market": "us",
       "currency": "USD",
-      "price": 217.28,
+      "price": NaN,
       "prev_price": 224.17,
-      "high": 224.88,
-      "low": 217.27,
+      "high": NaN,
+      "low": NaN,
       "volume": 2418490,
-      "change": -6.89,
-      "change_percent": -3.07,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         217.95,
         218.96,
@@ -884,7 +884,7 @@
         227.16,
         227.76,
         224.17,
-        217.28
+        NaN
       ]
     },
     {
@@ -892,13 +892,13 @@
       "name": "نتفليكس (Netflix)",
       "market": "us",
       "currency": "USD",
-      "price": 58.57,
+      "price": NaN,
       "prev_price": 59.41,
-      "high": 59.58,
-      "low": 57.95,
+      "high": NaN,
+      "low": NaN,
       "volume": 40935069,
-      "change": -0.84,
-      "change_percent": -1.41,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         60.75,
         59.68,
@@ -920,7 +920,7 @@
         59.99,
         61.89,
         59.41,
-        58.57
+        NaN
       ]
     },
     {
@@ -928,13 +928,13 @@
       "name": "صندوق AMDY",
       "market": "etf",
       "currency": "USD",
-      "price": 31.46,
+      "price": NaN,
       "prev_price": 30.95,
-      "high": 32.12,
-      "low": 30.65,
+      "high": NaN,
+      "low": NaN,
       "volume": 167361,
-      "change": 0.51,
-      "change_percent": 1.65,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         38.24,
         38.02,
@@ -956,7 +956,7 @@
         30.79,
         31.65,
         30.95,
-        31.46
+        NaN
       ]
     },
     {
@@ -964,13 +964,13 @@
       "name": "صندوق S&P 500 (SPY)",
       "market": "etf",
       "currency": "USD",
-      "price": 688.57,
+      "price": NaN,
       "prev_price": 697.43,
-      "high": 701.88,
-      "low": 688.45,
+      "high": NaN,
+      "low": NaN,
       "volume": 74816897,
-      "change": -8.86,
-      "change_percent": -1.27,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         739.95,
         732.44,
@@ -992,7 +992,7 @@
         703.5,
         705.29,
         697.43,
-        688.57
+        NaN
       ]
     },
     {
@@ -1000,13 +1000,13 @@
       "name": "صندوق ناسداك (QQQ)",
       "market": "etf",
       "currency": "USD",
-      "price": 626.53,
+      "price": NaN,
       "prev_price": 631.8,
-      "high": 639.23,
-      "low": 626.34,
+      "high": NaN,
+      "low": NaN,
       "volume": 41433752,
-      "change": -5.27,
-      "change_percent": -0.83,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         661.75,
         656.95,
@@ -1028,7 +1028,7 @@
         632.6,
         640.57,
         631.8,
-        626.53
+        NaN
       ]
     },
     {
@@ -1036,13 +1036,13 @@
       "name": "صندوق فانغارد (VOO)",
       "market": "etf",
       "currency": "USD",
-      "price": 633.02,
+      "price": NaN,
       "prev_price": 641.02,
-      "high": 645.13,
-      "low": 632.8,
+      "high": NaN,
+      "low": NaN,
       "volume": 13932796,
-      "change": -8.0,
-      "change_percent": -1.25,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         680.26,
         673.19,
@@ -1064,7 +1064,7 @@
         646.73,
         648.43,
         641.02,
-        633.02
+        NaN
       ]
     },
     {
@@ -1072,13 +1072,13 @@
       "name": "صندوق TSLY",
       "market": "etf",
       "currency": "USD",
-      "price": 18.71,
+      "price": NaN,
       "prev_price": 18.57,
-      "high": 19.24,
-      "low": 18.7,
+      "high": NaN,
+      "low": NaN,
       "volume": 880633,
-      "change": 0.14,
-      "change_percent": 0.75,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         19.99,
         20.03,
@@ -1100,7 +1100,7 @@
         17.87,
         17.98,
         18.57,
-        18.71
+        NaN
       ]
     },
     {
@@ -1108,13 +1108,13 @@
       "name": "صندوق NVDY",
       "market": "etf",
       "currency": "USD",
-      "price": 6.58,
+      "price": NaN,
       "prev_price": 6.8,
-      "high": 6.78,
-      "low": 6.58,
+      "high": NaN,
+      "low": NaN,
       "volume": 3343285,
-      "change": -0.22,
-      "change_percent": -3.24,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         8.24,
         8.21,
@@ -1136,7 +1136,7 @@
         6.85,
         6.95,
         6.8,
-        6.58
+        NaN
       ]
     },
     {
@@ -1144,13 +1144,13 @@
       "name": "صندوق الذهب (GLD)",
       "market": "etf",
       "currency": "USD",
-      "price": 339.13,
+      "price": NaN,
       "prev_price": 335.36,
-      "high": 341.32,
-      "low": 336.89,
+      "high": NaN,
+      "low": NaN,
       "volume": 6445974,
-      "change": 3.77,
-      "change_percent": 1.12,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         352.93,
         352.48,
@@ -1172,7 +1172,7 @@
         338.14,
         340.79,
         335.36,
-        339.13
+        NaN
       ]
     }
   ]
