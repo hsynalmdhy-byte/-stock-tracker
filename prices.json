@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 01:28 AM بتوقيت السعودية",
+  "updated_at": "2026-12-18 01:58 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -56,7 +56,7 @@
       "prev_price": 23448.5,
       "high": 24424.71,
       "low": 23860.51,
-      "volume": 8400793000,
+      "volume": 8404252000,
       "change": 971.68,
       "change_percent": 4.14,
       "closes": [
