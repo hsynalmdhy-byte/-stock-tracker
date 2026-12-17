@@ -1,0 +1,29 @@
+name: Build Windows App EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Pake CLI
+        run: npm install -g pake-cli
+
+      - name: Build Mudhi Stocks EXE
+        run: |
+          pake https://github.io --name "MudhiStocks" --width 1200 --height 800
+
+      - name: Upload EXE Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mudhi-Stocks-Windows-App
+          path: "*.msi"
