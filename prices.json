@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 12:59 AM بتوقيت السعودية",
+  "updated_at": "2026-12-18 01:28 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -22,7 +22,7 @@
       "prev_price": 6974.08,
       "high": 7198.5,
       "low": 7055.47,
-      "volume": 3696778000,
+      "volume": 3752076000,
       "change": 222.52,
       "change_percent": 3.19,
       "closes": [
@@ -56,7 +56,7 @@
       "prev_price": 23448.5,
       "high": 24424.71,
       "low": 23860.51,
-      "volume": 8345156000,
+      "volume": 8400793000,
       "change": 971.68,
       "change_percent": 4.14,
       "closes": [
@@ -86,13 +86,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3713.8,
+      "price": 3714.2,
       "prev_price": 3638.8,
       "high": 3739.1,
       "low": 3671.0,
-      "volume": 109704,
-      "change": 75.0,
-      "change_percent": 2.06,
+      "volume": 110219,
+      "change": 75.4,
+      "change_percent": 2.07,
       "closes": [
         3864.2,
         3741.9,
@@ -115,7 +115,7 @@
         3689.6,
         3738.1,
         3638.8,
-        3713.8
+        3714.2
       ]
     }
   ],
@@ -585,7 +585,7 @@
       "prev_price": 326.57,
       "high": 329.9,
       "low": 324.96,
-      "volume": 61463615,
+      "volume": 61762618,
       "change": 2.16,
       "change_percent": 0.66,
       "closes": [
@@ -621,7 +621,7 @@
       "prev_price": 123.28,
       "high": 138.46,
       "low": 130.39,
-      "volume": 377727057,
+      "volume": 382040245,
       "change": 14.49,
       "change_percent": 11.75,
       "closes": [
@@ -657,7 +657,7 @@
       "prev_price": 422.29,
       "high": 441.96,
       "low": 431.2,
-      "volume": 34985687,
+      "volume": 35083352,
       "change": 16.91,
       "change_percent": 4.0,
       "closes": [
@@ -693,7 +693,7 @@
       "prev_price": 250.29,
       "high": 260.3,
       "low": 253.87,
-      "volume": 45298074,
+      "volume": 47356451,
       "change": 9.14,
       "change_percent": 3.65,
       "closes": [
@@ -727,9 +727,9 @@
       "currency": "USD",
       "price": 376.03,
       "prev_price": 363.56,
-      "high": 381.1,
+      "high": 381.11,
       "low": 371.08,
-      "volume": 25307004,
+      "volume": 25799701,
       "change": 12.47,
       "change_percent": 3.43,
       "closes": [
@@ -763,9 +763,9 @@
       "currency": "USD",
       "price": 703.8,
       "prev_price": 677.91,
-      "high": 712.32,
+      "high": 712.45,
       "low": 687.5,
-      "volume": 16901850,
+      "volume": 16946790,
       "change": 25.89,
       "change_percent": 3.82,
       "closes": [
@@ -801,7 +801,7 @@
       "prev_price": 266.0,
       "high": 280.85,
       "low": 270.91,
-      "volume": 34996496,
+      "volume": 35127656,
       "change": 13.92,
       "change_percent": 5.23,
       "closes": [
@@ -837,7 +837,7 @@
       "prev_price": 454.45,
       "high": 509.38,
       "low": 471.96,
-      "volume": 30650388,
+      "volume": 30957873,
       "change": 52.73,
       "change_percent": 11.6,
       "closes": [
@@ -873,7 +873,7 @@
       "prev_price": 215.94,
       "high": 221.83,
       "low": 215.0,
-      "volume": 3285359,
+      "volume": 3287333,
       "change": 5.17,
       "change_percent": 2.39,
       "closes": [
@@ -909,7 +909,7 @@
       "prev_price": 59.6,
       "high": 60.69,
       "low": 59.23,
-      "volume": 41887159,
+      "volume": 42052092,
       "change": 0.88,
       "change_percent": 1.48,
       "closes": [
@@ -945,7 +945,7 @@
       "prev_price": 33.91,
       "high": 37.46,
       "low": 34.6,
-      "volume": 383704,
+      "volume": 384506,
       "change": 3.46,
       "change_percent": 10.2,
       "closes": [
@@ -981,7 +981,7 @@
       "prev_price": 696.15,
       "high": 719.24,
       "low": 704.87,
-      "volume": 69793334,
+      "volume": 74581650,
       "change": 22.99,
       "change_percent": 3.3,
       "closes": [
@@ -1017,7 +1017,7 @@
       "prev_price": 638.94,
       "high": 667.68,
       "low": 650.19,
-      "volume": 56203271,
+      "volume": 58032734,
       "change": 28.45,
       "change_percent": 4.45,
       "closes": [
@@ -1051,9 +1051,9 @@
       "currency": "USD",
       "price": 660.95,
       "prev_price": 639.83,
-      "high": 661.06,
+      "high": 661.1,
       "low": 647.77,
-      "volume": 13272139,
+      "volume": 13805872,
       "change": 21.12,
       "change_percent": 3.3,
       "closes": [
@@ -1089,7 +1089,7 @@
       "prev_price": 18.62,
       "high": 19.1,
       "low": 18.75,
-      "volume": 299215,
+      "volume": 300123,
       "change": 0.27,
       "change_percent": 1.45,
       "closes": [
@@ -1125,7 +1125,7 @@
       "prev_price": 6.76,
       "high": 7.32,
       "low": 7.01,
-      "volume": 3119342,
+      "volume": 3130516,
       "change": 0.53,
       "change_percent": 7.84,
       "closes": [
@@ -1159,9 +1159,9 @@
       "currency": "USD",
       "price": 339.19,
       "prev_price": 335.09,
-      "high": 340.48,
+      "high": 340.5,
       "low": 335.23,
-      "volume": 7448628,
+      "volume": 7484725,
       "change": 4.1,
       "change_percent": 1.22,
       "closes": [
