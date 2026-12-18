@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 09:09 AM بتوقيت السعودية",
+  "updated_at": "2026-12-18 10:35 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -86,13 +86,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3691.3,
+      "price": 3689.4,
       "prev_price": 3734.6,
       "high": 3731.8,
-      "low": 3688.2,
-      "volume": 20284,
-      "change": -43.3,
-      "change_percent": -1.16,
+      "low": 3686.4,
+      "volume": 23830,
+      "change": -45.2,
+      "change_percent": -1.21,
       "closes": [
         3741.9,
         3685.5,
@@ -115,7 +115,7 @@
         3738.1,
         3638.8,
         3734.6,
-        3691.3
+        3689.4
       ]
     }
   ],
@@ -761,13 +761,13 @@
       "name": "ميتا (Meta)",
       "market": "us",
       "currency": "USD",
-      "price": NaN,
+      "price": 703.8,
       "prev_price": 677.91,
-      "high": NaN,
-      "low": NaN,
-      "volume": 16946790,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 712.45,
+      "low": 687.5,
+      "volume": 16970200,
+      "change": 25.89,
+      "change_percent": 3.82,
       "closes": [
         615.91,
         595.76,
@@ -789,7 +789,7 @@
         659.14,
         657.72,
         677.91,
-        NaN
+        703.8
       ]
     },
     {
@@ -941,13 +941,13 @@
       "name": "صندوق AMDY",
       "market": "etf",
       "currency": "USD",
-      "price": NaN,
+      "price": 37.37,
       "prev_price": 33.91,
-      "high": NaN,
-      "low": NaN,
-      "volume": 384506,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 37.49,
+      "low": 34.6,
+      "volume": 391400,
+      "change": 3.46,
+      "change_percent": 10.2,
       "closes": [
         40.14,
         37.15,
@@ -969,7 +969,7 @@
         30.95,
         31.46,
         33.91,
-        NaN
+        37.37
       ]
     },
     {
@@ -1085,13 +1085,13 @@
       "name": "صندوق TSLY",
       "market": "etf",
       "currency": "USD",
-      "price": NaN,
+      "price": 18.89,
       "prev_price": 18.62,
-      "high": NaN,
-      "low": NaN,
-      "volume": 300123,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 19.1,
+      "low": 18.75,
+      "volume": 303400,
+      "change": 0.27,
+      "change_percent": 1.45,
       "closes": [
         20.24,
         19.79,
@@ -1113,7 +1113,7 @@
         18.57,
         18.71,
         18.62,
-        NaN
+        18.89
       ]
     },
     {
@@ -1121,13 +1121,13 @@
       "name": "صندوق NVDY",
       "market": "etf",
       "currency": "USD",
-      "price": NaN,
+      "price": 7.29,
       "prev_price": 6.76,
-      "high": NaN,
-      "low": NaN,
-      "volume": 3130516,
-      "change": NaN,
-      "change_percent": NaN,
+      "high": 7.32,
+      "low": 7.01,
+      "volume": 3163900,
+      "change": 0.53,
+      "change_percent": 7.84,
       "closes": [
         8.02,
         7.78,
@@ -1149,7 +1149,7 @@
         6.8,
         6.58,
         6.76,
-        NaN
+        7.29
       ]
     },
     {
