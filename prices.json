@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-21 11:16 AM بتوقيت السعودية",
+  "updated_at": "2026-12-21 12:28 PM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
       "name": "تاسي (TASI)",
-      "price": 9959.22,
-      "prev_price": 9959.22,
+      "price": 9909.1,
+      "prev_price": 9909.1,
       "high": 9968.5,
-      "low": 9915.28,
-      "volume": 52647284,
+      "low": 9904.22,
+      "volume": 86049150,
       "change": 0.0,
       "change_percent": 0.0,
       "closes": [
-        9959.22
+        9909.1
       ]
     },
     {
@@ -86,13 +86,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3664.6,
+      "price": 3660.5,
       "prev_price": 3677.9,
-      "high": 3707.4,
-      "low": 3661.6,
-      "volume": 24961,
-      "change": -13.3,
-      "change_percent": -0.36,
+      "high": 3708.0,
+      "low": 3657.5,
+      "volume": 28362,
+      "change": -17.4,
+      "change_percent": -0.47,
       "closes": [
         3651.4,
         3561.9,
@@ -113,7 +113,7 @@
         3638.8,
         3734.6,
         3677.9,
-        3664.6
+        3660.5
       ]
     }
   ],
@@ -123,13 +123,13 @@
       "name": "أرامكو السعودية",
       "market": "saudi",
       "currency": "SAR",
-      "price": 26.18,
-      "prev_price": 26.04,
-      "high": 26.24,
+      "price": 26.2,
+      "prev_price": 26.14,
+      "high": 26.26,
       "low": 26.14,
-      "volume": 735034,
-      "change": 0.14,
-      "change_percent": 0.54,
+      "volume": 1549029,
+      "change": 0.06,
+      "change_percent": 0.23,
       "closes": [
         26.26,
         26.14,
@@ -151,7 +151,8 @@
         26.1,
         25.92,
         26.04,
-        26.18
+        26.14,
+        26.2
       ]
     },
     {
@@ -159,13 +160,13 @@
       "name": "مصرف الراجحي",
       "market": "saudi",
       "currency": "SAR",
-      "price": 59.4,
-      "prev_price": 58.85,
+      "price": 59.05,
+      "prev_price": 59.75,
       "high": 59.75,
-      "low": 59.15,
-      "volume": 1177173,
-      "change": 0.55,
-      "change_percent": 0.93,
+      "low": 58.9,
+      "volume": 2060654,
+      "change": -0.7,
+      "change_percent": -1.17,
       "closes": [
         61.1,
         61.15,
@@ -187,7 +188,8 @@
         59.15,
         58.35,
         58.85,
-        59.4
+        59.75,
+        59.05
       ]
     },
     {
@@ -195,13 +197,13 @@
       "name": "البنك الأهلي السعودي",
       "market": "saudi",
       "currency": "SAR",
-      "price": 36.12,
-      "prev_price": 35.74,
-      "high": 36.12,
-      "low": 35.72,
-      "volume": 915963,
-      "change": 0.38,
-      "change_percent": 1.06,
+      "price": 35.72,
+      "prev_price": 36.18,
+      "high": 36.16,
+      "low": 35.66,
+      "volume": 1698459,
+      "change": -0.46,
+      "change_percent": -1.27,
       "closes": [
         36.8,
         37.48,
@@ -223,7 +225,8 @@
         35.92,
         35.6,
         35.74,
-        36.12
+        36.18,
+        35.72
       ]
     },
     {
@@ -231,13 +234,13 @@
       "name": "سابك",
       "market": "saudi",
       "currency": "SAR",
-      "price": 48.22,
-      "prev_price": 47.98,
+      "price": 48.14,
+      "prev_price": 48.58,
       "high": 48.58,
-      "low": 48.2,
-      "volume": 202487,
-      "change": 0.24,
-      "change_percent": 0.5,
+      "low": 48.14,
+      "volume": 327223,
+      "change": -0.44,
+      "change_percent": -0.91,
       "closes": [
         47.48,
         47.34,
@@ -259,7 +262,8 @@
         48.64,
         48.0,
         47.98,
-        48.22
+        48.58,
+        48.14
       ]
     },
     {
@@ -267,13 +271,13 @@
       "name": "اس تي سي (STC)",
       "market": "saudi",
       "currency": "SAR",
-      "price": 41.0,
-      "prev_price": 40.74,
-      "high": 41.0,
+      "price": 40.88,
+      "prev_price": 40.92,
+      "high": 41.02,
       "low": 40.8,
-      "volume": 301069,
-      "change": 0.26,
-      "change_percent": 0.64,
+      "volume": 517732,
+      "change": -0.04,
+      "change_percent": -0.1,
       "closes": [
         40.92,
         40.1,
@@ -295,7 +299,8 @@
         41.46,
         40.6,
         40.74,
-        41.0
+        40.92,
+        40.88
       ]
     },
     {
@@ -303,13 +308,13 @@
       "name": "أكوا باور",
       "market": "saudi",
       "currency": "SAR",
-      "price": 172.3,
-      "prev_price": 172.3,
+      "price": 171.8,
+      "prev_price": 173.6,
       "high": 174.0,
-      "low": 172.0,
-      "volume": 37832,
-      "change": 0.0,
-      "change_percent": 0.0,
+      "low": 171.6,
+      "volume": 69427,
+      "change": -1.8,
+      "change_percent": -1.04,
       "closes": [
         159.1,
         158.0,
@@ -331,7 +336,8 @@
         173.7,
         171.9,
         172.3,
-        172.3
+        173.6,
+        171.8
       ]
     },
     {
@@ -339,13 +345,13 @@
       "name": "معادن",
       "market": "saudi",
       "currency": "SAR",
-      "price": 55.85,
-      "prev_price": 56.0,
+      "price": 55.2,
+      "prev_price": 56.15,
       "high": 56.3,
-      "low": 55.25,
-      "volume": 302497,
-      "change": -0.15,
-      "change_percent": -0.27,
+      "low": 55.15,
+      "volume": 448532,
+      "change": -0.95,
+      "change_percent": -1.69,
       "closes": [
         54.2,
         55.05,
@@ -367,7 +373,8 @@
         56.85,
         55.2,
         56.0,
-        55.85
+        56.15,
+        55.2
       ]
     },
     {
@@ -375,13 +382,13 @@
       "name": "علم (Elm)",
       "market": "saudi",
       "currency": "SAR",
-      "price": 648.0,
-      "prev_price": 639.5,
+      "price": 645.0,
+      "prev_price": 646.5,
       "high": 656.0,
-      "low": 646.5,
-      "volume": 36308,
-      "change": 8.5,
-      "change_percent": 1.33,
+      "low": 644.5,
+      "volume": 50352,
+      "change": -1.5,
+      "change_percent": -0.23,
       "closes": [
         595.5,
         593.0,
@@ -403,7 +410,8 @@
         649.0,
         633.0,
         639.5,
-        648.0
+        646.5,
+        645.0
       ]
     },
     {
@@ -411,13 +419,13 @@
       "name": "المراعي",
       "market": "saudi",
       "currency": "SAR",
-      "price": 41.24,
+      "price": 41.18,
       "prev_price": 41.0,
       "high": 41.44,
       "low": 41.06,
-      "volume": 345482,
-      "change": 0.24,
-      "change_percent": 0.59,
+      "volume": 478762,
+      "change": 0.18,
+      "change_percent": 0.44,
       "closes": [
         42.5,
         42.64,
@@ -439,7 +447,8 @@
         41.6,
         40.52,
         41.0,
-        41.24
+        41.0,
+        41.18
       ]
     },
     {
@@ -447,13 +456,13 @@
       "name": "مصرف الإنماء",
       "market": "saudi",
       "currency": "SAR",
-      "price": 21.24,
-      "prev_price": 20.76,
-      "high": 21.24,
+      "price": 21.1,
+      "prev_price": 21.19,
+      "high": 21.26,
       "low": 21.04,
-      "volume": 1065460,
-      "change": 0.48,
-      "change_percent": 2.31,
+      "volume": 2057428,
+      "change": -0.09,
+      "change_percent": -0.42,
       "closes": [
         21.25,
         21.15,
@@ -475,7 +484,8 @@
         20.79,
         20.48,
         20.76,
-        21.24
+        21.19,
+        21.1
       ]
     },
     {
@@ -483,13 +493,13 @@
       "name": "سال للخدمات اللوجستية",
       "market": "saudi",
       "currency": "SAR",
-      "price": 162.3,
-      "prev_price": 158.3,
-      "high": 162.5,
+      "price": 162.5,
+      "prev_price": 161.3,
+      "high": 163.3,
       "low": 161.2,
-      "volume": 29395,
-      "change": 4.0,
-      "change_percent": 2.53,
+      "volume": 72033,
+      "change": 1.2,
+      "change_percent": 0.74,
       "closes": [
         166.5,
         165.0,
@@ -511,7 +521,8 @@
         161.9,
         158.5,
         158.3,
-        162.3
+        161.3,
+        162.5
       ]
     },
     {
@@ -519,13 +530,13 @@
       "name": "أديس القابضة",
       "market": "saudi",
       "currency": "SAR",
-      "price": 8.47,
-      "prev_price": 8.22,
+      "price": 8.42,
+      "prev_price": 8.44,
       "high": 8.5,
       "low": 8.39,
-      "volume": 151600,
-      "change": 0.25,
-      "change_percent": 3.04,
+      "volume": 343390,
+      "change": -0.02,
+      "change_percent": -0.24,
       "closes": [
         8.08,
         8.12,
@@ -547,7 +558,8 @@
         8.23,
         8.1,
         8.22,
-        8.47
+        8.44,
+        8.42
       ]
     },
     {
