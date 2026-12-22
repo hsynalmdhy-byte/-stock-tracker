@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 07:39 AM بتوقيت السعودية",
+  "updated_at": "2026-12-22 08:38 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -22,7 +22,7 @@
       "prev_price": 7301.33,
       "high": 7366.67,
       "low": 7316.62,
-      "volume": 2973489000,
+      "volume": 5255780000,
       "change": 47.83,
       "change_percent": 0.66,
       "closes": [
@@ -55,7 +55,7 @@
       "prev_price": 24888.18,
       "high": 25174.38,
       "low": 24881.69,
-      "volume": 7944042000,
+      "volume": 9063950000,
       "change": 129.1,
       "change_percent": 0.52,
       "closes": [
@@ -84,13 +84,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3616.7,
-      "prev_price": 3677.9,
+      "price": 3620.0,
+      "prev_price": 3635.9,
       "high": 3646.4,
-      "low": 3616.3,
-      "volume": 18047,
-      "change": -61.2,
-      "change_percent": -1.66,
+      "low": 3610.5,
+      "volume": 21264,
+      "change": -15.9,
+      "change_percent": -0.44,
       "closes": [
         3651.4,
         3561.9,
@@ -111,7 +111,8 @@
         3638.8,
         3734.6,
         3677.9,
-        3616.7
+        3635.9,
+        3620.0
       ]
     }
   ],
