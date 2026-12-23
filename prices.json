@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 07:40 AM بتوقيت السعودية",
+  "updated_at": "2026-12-23 08:38 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -18,13 +18,13 @@
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7349.16,
-      "prev_price": 7301.33,
-      "high": 7366.67,
-      "low": 7316.62,
-      "volume": 5255780000,
-      "change": 47.83,
-      "change_percent": 0.66,
+      "price": NaN,
+      "prev_price": 7349.16,
+      "high": NaN,
+      "low": NaN,
+      "volume": 2678926000,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         7237.17,
         7201.09,
@@ -45,19 +45,20 @@
         6974.08,
         7196.6,
         7301.33,
-        7349.16
+        7349.16,
+        NaN
       ]
     },
     {
       "symbol": "^IXIC",
       "name": "ناسداك (NASDAQ)",
-      "price": 24745.98,
+      "price": NaN,
       "prev_price": 25017.28,
-      "high": 24793.6,
-      "low": 24559.45,
+      "high": NaN,
+      "low": NaN,
       "volume": 7031039000,
-      "change": -271.3,
-      "change_percent": -1.08,
+      "change": NaN,
+      "change_percent": NaN,
       "closes": [
         24089.56,
         23733.54,
@@ -79,19 +80,19 @@
         24420.18,
         24888.18,
         25017.28,
-        24745.98
+        NaN
       ]
     },
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3604.5,
-      "prev_price": 3635.9,
+      "price": 3599.3,
+      "prev_price": 3607.3,
       "high": 3626.8,
-      "low": 3603.8,
-      "volume": 11230,
-      "change": -31.4,
-      "change_percent": -0.86,
+      "low": 3596.5,
+      "volume": 13412,
+      "change": -8.0,
+      "change_percent": -0.22,
       "closes": [
         3651.4,
         3561.9,
@@ -113,7 +114,8 @@
         3734.6,
         3677.9,
         3635.9,
-        3604.5
+        3607.3,
+        3599.3
       ]
     }
   ],
