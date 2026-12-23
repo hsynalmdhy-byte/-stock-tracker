@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 12:05 AM بتوقيت السعودية",
+  "updated_at": "2026-12-24 01:02 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -22,7 +22,7 @@
       "prev_price": 7349.16,
       "high": 7380.31,
       "low": 7301.82,
-      "volume": 1997669000,
+      "volume": 2125244000,
       "change": 29.28,
       "change_percent": 0.4,
       "closes": [
@@ -55,7 +55,7 @@
       "prev_price": 25017.28,
       "high": 25039.29,
       "low": 24659.3,
-      "volume": 6140420000,
+      "volume": 6558724000,
       "change": 11.68,
       "change_percent": 0.05,
       "closes": [
@@ -84,13 +84,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3635.6,
+      "price": 3640.0,
       "prev_price": 3607.3,
-      "high": 3637.0,
+      "high": 3641.3,
       "low": 3581.6,
-      "volume": 84207,
-      "change": 28.3,
-      "change_percent": 0.78,
+      "volume": 86604,
+      "change": 32.7,
+      "change_percent": 0.91,
       "closes": [
         3651.4,
         3561.9,
@@ -113,7 +113,7 @@
         3677.9,
         3635.9,
         3607.3,
-        3635.6
+        3640.0
       ]
     }
   ],
@@ -583,7 +583,7 @@
       "prev_price": 342.01,
       "high": 343.11,
       "low": 340.38,
-      "volume": 21121804,
+      "volume": 24339573,
       "change": 0.42,
       "change_percent": 0.12,
       "closes": [
@@ -618,7 +618,7 @@
       "prev_price": 141.44,
       "high": 141.15,
       "low": 133.61,
-      "volume": 190969603,
+      "volume": 196558036,
       "change": -0.63,
       "change_percent": -0.45,
       "closes": [
@@ -653,7 +653,7 @@
       "prev_price": 458.76,
       "high": 460.32,
       "low": 454.6,
-      "volume": 11162047,
+      "volume": 12419035,
       "change": 1.45,
       "change_percent": 0.32,
       "closes": [
@@ -686,9 +686,9 @@
       "currency": "USD",
       "price": 273.24,
       "prev_price": 269.62,
-      "high": 273.3,
+      "high": 273.33,
       "low": 270.01,
-      "volume": 21178528,
+      "volume": 22760861,
       "change": 3.62,
       "change_percent": 1.34,
       "closes": [
@@ -723,7 +723,7 @@
       "prev_price": 391.54,
       "high": 394.97,
       "low": 385.18,
-      "volume": 20312523,
+      "volume": 20768537,
       "change": 2.48,
       "change_percent": 0.63,
       "closes": [
@@ -758,7 +758,7 @@
       "prev_price": 722.49,
       "high": 736.98,
       "low": 722.78,
-      "volume": 7730979,
+      "volume": 8088818,
       "change": 7.73,
       "change_percent": 1.07,
       "closes": [
@@ -793,7 +793,7 @@
       "prev_price": 290.16,
       "high": 290.25,
       "low": 286.89,
-      "volume": 16178657,
+      "volume": 17970158,
       "change": -0.74,
       "change_percent": -0.26,
       "closes": [
@@ -828,7 +828,7 @@
       "prev_price": 504.94,
       "high": 490.21,
       "low": 467.4,
-      "volume": 14464375,
+      "volume": 15608814,
       "change": -17.32,
       "change_percent": -3.43,
       "closes": [
@@ -863,7 +863,7 @@
       "prev_price": 229.6,
       "high": 232.11,
       "low": 228.35,
-      "volume": 1325257,
+      "volume": 1486140,
       "change": 2.22,
       "change_percent": 0.97,
       "closes": [
@@ -898,7 +898,7 @@
       "prev_price": 63.07,
       "high": 64.91,
       "low": 63.4,
-      "volume": 31082902,
+      "volume": 34421082,
       "change": 1.68,
       "change_percent": 2.66,
       "closes": [
@@ -933,7 +933,7 @@
       "prev_price": 37.24,
       "high": 36.22,
       "low": 34.88,
-      "volume": 226956,
+      "volume": 228444,
       "change": -1.13,
       "change_percent": -3.03,
       "closes": [
@@ -964,13 +964,13 @@
       "name": "صندوق S&P 500 (SPY)",
       "market": "etf",
       "currency": "USD",
-      "price": 734.46,
+      "price": 734.44,
       "prev_price": 731.48,
       "high": 734.81,
       "low": 726.95,
-      "volume": 28699228,
-      "change": 2.98,
-      "change_percent": 0.41,
+      "volume": 33736708,
+      "change": 2.96,
+      "change_percent": 0.4,
       "closes": [
         716.44,
         714.37,
@@ -991,7 +991,7 @@
         716.8,
         727.39,
         731.48,
-        734.46
+        734.44
       ]
     },
     {
@@ -1003,7 +1003,7 @@
       "prev_price": 677.99,
       "high": 677.74,
       "low": 666.4,
-      "volume": 27691269,
+      "volume": 30039782,
       "change": -0.73,
       "change_percent": -0.11,
       "closes": [
@@ -1034,12 +1034,12 @@
       "name": "صندوق فانغارد (VOO)",
       "market": "etf",
       "currency": "USD",
-      "price": 675.37,
+      "price": 675.39,
       "prev_price": 672.5,
       "high": 675.64,
       "low": 668.38,
-      "volume": 9744997,
-      "change": 2.87,
+      "volume": 16233799,
+      "change": 2.89,
       "change_percent": 0.43,
       "closes": [
         658.7,
@@ -1061,7 +1061,7 @@
         658.94,
         668.66,
         672.5,
-        675.37
+        675.39
       ]
     },
     {
@@ -1069,13 +1069,13 @@
       "name": "صندوق TSLY",
       "market": "etf",
       "currency": "USD",
-      "price": 19.73,
+      "price": 19.72,
       "prev_price": 19.59,
       "high": 19.75,
       "low": 19.4,
-      "volume": 1066728,
-      "change": 0.14,
-      "change_percent": 0.71,
+      "volume": 1073347,
+      "change": 0.13,
+      "change_percent": 0.66,
       "closes": [
         20.15,
         20.0,
@@ -1096,7 +1096,7 @@
         18.89,
         19.65,
         19.59,
-        19.73
+        19.72
       ]
     },
     {
@@ -1104,13 +1104,13 @@
       "name": "صندوق NVDY",
       "market": "etf",
       "currency": "USD",
-      "price": 7.41,
+      "price": 7.4,
       "prev_price": 7.4,
       "high": 7.41,
       "low": 7.12,
-      "volume": 1655272,
-      "change": 0.01,
-      "change_percent": 0.14,
+      "volume": 1675778,
+      "change": 0.0,
+      "change_percent": 0.0,
       "closes": [
         8.18,
         7.9,
@@ -1131,7 +1131,7 @@
         7.29,
         7.4,
         7.4,
-        7.41
+        7.4
       ]
     },
     {
@@ -1139,13 +1139,13 @@
       "name": "صندوق الذهب (GLD)",
       "market": "etf",
       "currency": "USD",
-      "price": 331.34,
+      "price": 331.31,
       "prev_price": 331.29,
       "high": 331.57,
       "low": 326.62,
-      "volume": 5084882,
-      "change": 0.05,
-      "change_percent": 0.02,
+      "volume": 5162976,
+      "change": 0.02,
+      "change_percent": 0.01,
       "closes": [
         325.45,
         327.45,
@@ -1166,7 +1166,7 @@
         339.19,
         333.99,
         331.29,
-        331.34
+        331.31
       ]
     }
   ]
