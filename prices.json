@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 02:28 AM بتوقيت السعودية",
+  "updated_at": "2026-12-25 03:00 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -654,7 +654,7 @@
       "currency": "USD",
       "price": 466.63,
       "prev_price": 460.21,
-      "high": 466.84,
+      "high": 466.79,
       "low": 462.58,
       "volume": 7264202,
       "change": 6.42,
@@ -727,7 +727,7 @@
       "price": 393.52,
       "prev_price": 394.02,
       "high": 399.41,
-      "low": 393.03,
+      "low": 393.0,
       "volume": 13762933,
       "change": -0.5,
       "change_percent": -0.13,
@@ -978,7 +978,7 @@
       "currency": "USD",
       "price": 740.23,
       "prev_price": 734.44,
-      "high": 740.46,
+      "high": 740.47,
       "low": 736.28,
       "volume": 27997541,
       "change": 5.79,
@@ -1159,7 +1159,7 @@
       "price": 332.44,
       "prev_price": 331.31,
       "high": 334.11,
-      "low": 332.05,
+      "low": 332.19,
       "volume": 2932909,
       "change": 1.13,
       "change_percent": 0.34,
