@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-27 06:38 AM بتوقيت السعودية",
+  "updated_at": "2026-12-27 07:38 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
       "name": "تاسي (TASI)",
       "price": 9829.78,
       "prev_price": 9829.78,
-      "high": 9839.16,
-      "low": 9813.18,
-      "volume": 130933619,
+      "high": 0.0,
+      "low": 0.0,
+      "volume": 0,
       "change": 0.0,
       "change_percent": 0.0,
       "closes": [
