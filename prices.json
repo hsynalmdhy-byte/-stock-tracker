@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 12:29 AM بتوقيت السعودية",
+  "updated_at": "2026-12-30 01:06 AM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -22,7 +22,7 @@
       "prev_price": 7418.97,
       "high": 7418.03,
       "low": 7376.74,
-      "volume": 1819619000,
+      "volume": 1845033000,
       "change": -25.57,
       "change_percent": -0.34,
       "closes": [
@@ -56,7 +56,7 @@
       "prev_price": 25090.63,
       "high": 25114.65,
       "low": 24882.17,
-      "volume": 6505209000,
+      "volume": 6621736000,
       "change": -154.3,
       "change_percent": -0.61,
       "closes": [
@@ -86,13 +86,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3552.7,
+      "price": 3556.9,
       "prev_price": 3603.1,
       "high": 3637.7,
       "low": 3550.2,
-      "volume": 98911,
-      "change": -50.4,
-      "change_percent": -1.4,
+      "volume": 99804,
+      "change": -46.2,
+      "change_percent": -1.28,
       "closes": [
         3665.8,
         3627.7,
@@ -114,7 +114,7 @@
         3618.6,
         3646.7,
         3603.1,
-        3552.7
+        3556.9
       ]
     }
   ],
@@ -584,7 +584,7 @@
       "prev_price": 343.76,
       "high": 345.17,
       "low": 341.63,
-      "volume": 20536780,
+      "volume": 20554218,
       "change": -0.36,
       "change_percent": -0.1,
       "closes": [
@@ -620,7 +620,7 @@
       "prev_price": 141.85,
       "high": 143.15,
       "low": 139.33,
-      "volume": 133031527,
+      "volume": 134924561,
       "change": -1.74,
       "change_percent": -1.23,
       "closes": [
@@ -656,7 +656,7 @@
       "prev_price": 463.73,
       "high": 465.27,
       "low": 459.31,
-      "volume": 11234952,
+      "volume": 11717714,
       "change": -1.89,
       "change_percent": -0.41,
       "closes": [
@@ -691,8 +691,8 @@
       "price": 273.99,
       "prev_price": 274.04,
       "high": 274.63,
-      "low": 272.38,
-      "volume": 18289130,
+      "low": 272.37,
+      "volume": 18669711,
       "change": -0.05,
       "change_percent": -0.02,
       "closes": [
@@ -728,7 +728,7 @@
       "prev_price": 385.83,
       "high": 389.6,
       "low": 382.97,
-      "volume": 15325733,
+      "volume": 15555832,
       "change": -1.59,
       "change_percent": -0.41,
       "closes": [
@@ -763,8 +763,8 @@
       "price": 722.07,
       "prev_price": 729.11,
       "high": 728.45,
-      "low": 719.61,
-      "volume": 6227742,
+      "low": 719.73,
+      "volume": 7680668,
       "change": -7.04,
       "change_percent": -0.97,
       "closes": [
@@ -800,7 +800,7 @@
       "prev_price": 290.16,
       "high": 290.39,
       "low": 284.55,
-      "volume": 21415960,
+      "volume": 22603504,
       "change": -4.61,
       "change_percent": -1.59,
       "closes": [
@@ -836,7 +836,7 @@
       "prev_price": 484.13,
       "high": 483.75,
       "low": 474.5,
-      "volume": 10787886,
+      "volume": 10841717,
       "change": -7.18,
       "change_percent": -1.48,
       "closes": [
@@ -872,7 +872,7 @@
       "prev_price": 234.9,
       "high": 236.91,
       "low": 234.12,
-      "volume": 1127524,
+      "volume": 1262287,
       "change": 1.28,
       "change_percent": 0.54,
       "closes": [
@@ -907,8 +907,8 @@
       "price": 63.03,
       "prev_price": 64.6,
       "high": 64.72,
-      "low": 63.0,
-      "volume": 28744867,
+      "low": 62.99,
+      "volume": 32682566,
       "change": -1.57,
       "change_percent": -2.43,
       "closes": [
@@ -944,7 +944,7 @@
       "prev_price": 35.29,
       "high": 35.27,
       "low": 34.82,
-      "volume": 131082,
+      "volume": 131433,
       "change": -0.37,
       "change_percent": -1.05,
       "closes": [
@@ -980,7 +980,7 @@
       "prev_price": 738.58,
       "high": 738.67,
       "low": 734.55,
-      "volume": 32092074,
+      "volume": 32443527,
       "change": -2.31,
       "change_percent": -0.31,
       "closes": [
@@ -1016,7 +1016,7 @@
       "prev_price": 678.67,
       "high": 679.33,
       "low": 673.29,
-      "volume": 23557085,
+      "volume": 24774694,
       "change": -3.95,
       "change_percent": -0.58,
       "closes": [
@@ -1048,13 +1048,13 @@
       "name": "صندوق فانغارد (VOO)",
       "market": "etf",
       "currency": "USD",
-      "price": 676.89,
+      "price": 676.87,
       "prev_price": 679.22,
       "high": 679.14,
       "low": 675.35,
-      "volume": 5983325,
-      "change": -2.33,
-      "change_percent": -0.34,
+      "volume": 6276905,
+      "change": -2.35,
+      "change_percent": -0.35,
       "closes": [
         670.79,
         677.26,
@@ -1076,7 +1076,7 @@
         675.39,
         680.68,
         679.22,
-        676.89
+        676.87
       ]
     },
     {
@@ -1088,7 +1088,7 @@
       "prev_price": 19.27,
       "high": 19.4,
       "low": 19.17,
-      "volume": 810967,
+      "volume": 811414,
       "change": -0.06,
       "change_percent": -0.31,
       "closes": [
@@ -1124,7 +1124,7 @@
       "prev_price": 7.32,
       "high": 7.35,
       "low": 7.22,
-      "volume": 2244606,
+      "volume": 2249733,
       "change": -0.08,
       "change_percent": -1.09,
       "closes": [
@@ -1160,7 +1160,7 @@
       "prev_price": 329.02,
       "high": 328.89,
       "low": 323.92,
-      "volume": 7089228,
+      "volume": 7127247,
       "change": -4.78,
       "change_percent": -1.45,
       "closes": [
