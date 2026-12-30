@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 03:33 PM بتوقيت السعودية",
+  "updated_at": "2026-12-30 04:47 PM بتوقيت السعودية",
   "indices": [
     {
       "symbol": "^TASI.SR",
@@ -8,7 +8,7 @@
       "prev_price": 9765.54,
       "high": 9813.27,
       "low": 9732.49,
-      "volume": 160218998,
+      "volume": 160298899,
       "change": 0.0,
       "change_percent": 0.0,
       "closes": [
@@ -86,13 +86,13 @@
     {
       "symbol": "GC=F",
       "name": "الذهب (Gold)",
-      "price": 3543.9,
+      "price": 3538.9,
       "prev_price": 3564.2,
-      "high": 3582.9,
-      "low": 3541.3,
-      "volume": 39121,
-      "change": -20.3,
-      "change_percent": -0.57,
+      "high": 3583.0,
+      "low": 3531.7,
+      "volume": 46726,
+      "change": -25.3,
+      "change_percent": -0.71,
       "closes": [
         3665.8,
         3627.7,
@@ -115,7 +115,7 @@
         3646.7,
         3603.1,
         3564.2,
-        3543.9
+        3538.9
       ]
     }
   ],
@@ -205,7 +205,7 @@
       "prev_price": 36.12,
       "high": 36.34,
       "low": 35.86,
-      "volume": 1709363,
+      "volume": 1724178,
       "change": -0.1,
       "change_percent": -0.28,
       "closes": [
@@ -243,7 +243,7 @@
       "prev_price": 48.38,
       "high": 48.62,
       "low": 47.8,
-      "volume": 619432,
+      "volume": 619437,
       "change": -0.28,
       "change_percent": -0.58,
       "closes": [
@@ -281,7 +281,7 @@
       "prev_price": 41.1,
       "high": 41.06,
       "low": 40.7,
-      "volume": 1291670,
+      "volume": 1291677,
       "change": -0.4,
       "change_percent": -0.97,
       "closes": [
@@ -357,7 +357,7 @@
       "prev_price": 53.85,
       "high": 54.95,
       "low": 53.8,
-      "volume": 689354,
+      "volume": 711595,
       "change": -0.05,
       "change_percent": -0.09,
       "closes": [
@@ -395,7 +395,7 @@
       "prev_price": 620.0,
       "high": 625.5,
       "low": 604.5,
-      "volume": 63570,
+      "volume": 63583,
       "change": -14.0,
       "change_percent": -2.26,
       "closes": [
@@ -547,7 +547,7 @@
       "prev_price": 7.85,
       "high": 7.99,
       "low": 7.85,
-      "volume": 1040007,
+      "volume": 1044066,
       "change": 0.0,
       "change_percent": 0.0,
       "closes": [
